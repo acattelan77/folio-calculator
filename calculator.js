@@ -105,7 +105,7 @@ async function start(){
   }
   const aliases={'/':'÷','*':'×','-':'−',Enter:'=',Escape:'AC',Backspace:'⌫',Delete:'AC',',':'.'}
   document.addEventListener('keydown',event=>{
-    if(event.target.matches("select")||event.ctrlKey||event.metaKey||event.altKey) return
+    if(document.querySelector('#chooser').open||event.ctrlKey||event.metaKey||event.altKey) return
     if(event.key==='Enter' && event.target.matches('button:focus-visible')) return
     const key=aliases[event.key]??event.key
     if(!keys.has(key)&&key!=='⌫') return

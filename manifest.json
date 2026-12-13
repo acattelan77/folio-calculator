@@ -1,9 +1,14 @@
 {
  "manifest_version":3,
  "name":"Folio — Tape Calculator",
- "version":"1.7.0",
+ "version":"1.8.1",
  "description":"A pocket calculator with a scrolling paper tape for the current browser session.",
  "permissions":["storage"],
  "icons":{"128":"icon.png"},
+ "commands":{
+   "_execute_action":{
+     "suggested_key":{"default":"Ctrl+Shift+Y","mac":"Command+Shift+Y"}
+   }
+ },
  "action":{"default_popup":"index.html","default_title":"Folio calculator"}
 }

@@ -15,6 +15,8 @@ No build step or dependencies are required. In a source checkout, open [mockups/
 
 ## Use
 
+Press **Command + Shift + Y** on macOS or **Ctrl + Shift + Y** on Windows and Linux to open Folio while Chrome is active. To change the shortcut or assign it if the keys are already taken, open `chrome://extensions/shortcuts` and find Folio.
+
 - Type numbers and operators or use the keypad. Both comma and period work as decimal input.
 - Press **Enter** to calculate, **Backspace** to delete a digit, or **Esc** to reset the current calculation.
 - Use the palette icon to change themes, the copy icon to copy a result, and the trash icon to clear the tape.
@@ -23,7 +25,11 @@ Folio evaluates operations as you enter them. For example, entering `2 + 3 × 4 
 
 ## Theme gallery
 
-Use the palette icon to switch themes without losing your current calculation.
+Open the palette to browse all 30 previews. Choose a tile to apply that theme without losing your calculation or tape.
+
+By default, Folio picks a different random theme each time you open the popup. Click the padlock to keep the current theme across sessions. Choosing another tile while locked makes it the new favorite. Unlock to resume shuffling on the next open.
+
+![Visual theme picker with Arcade locked](mockups/picker.png)
 
 ![Bauhaus, Kanagawa and Stardust](mockups/museum.png)
 ![Punch, Disco and Mixtape](mockups/pop.png)
