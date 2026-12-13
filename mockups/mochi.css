@@ -7,4 +7,4 @@ body{
  --jump:rotate(72deg) scale(1.4)
 }
 header strong{font:900 21px system-ui;text-transform:lowercase;letter-spacing:1px}
-#palette,#lock,#clear{color:var(--ink)}
+#detach,#palette,#lock,#clear{color:var(--ink)}

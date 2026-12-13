@@ -125,7 +125,3 @@ async function start(){
   }
   draw(true)
 }
-if(preview){
-  new ResizeObserver(()=>parent.postMessage({folioWidth:document.documentElement.offsetWidth,folioHeight:document.documentElement.offsetHeight},"*")).observe(document.body)
-  start().then(()=>{for(const key of "1250+375=÷5=×3=−125=") press(key)})
-}else start()

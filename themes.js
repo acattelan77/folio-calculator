@@ -60,11 +60,10 @@ document.querySelector('#palette').onclick=()=>{
   active.scrollIntoView({block:'center'})
 }
 
-async function initializeAppearance(){
+async function initializeAppearance(detached){
   if(preview && ids.includes(preview)) return applyTheme(preview)
   const {appearance,themeLocked}=await themeStore?.get(['appearance','themeLocked']) ?? {}
   locked=themeLocked===true && ids.includes(appearance)
   const choices=ids.filter(id=>id!==appearance)
-  applyTheme(locked?appearance:choices[Math.floor(Math.random()*choices.length)])
+  applyTheme((locked || detached && ids.includes(appearance))?appearance:choices[Math.floor(Math.random()*choices.length)])
 }
-initializeAppearance()
