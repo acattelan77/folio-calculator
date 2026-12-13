@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#193f60;
+  --title:#ffeecb;
+  --screen:#f8edcf;
+  --readout:#183956;
+  --bed:#112d49;
+  --ink:#142e48;
+  --key:#fbf1d5;
+  --fn:#a8d6db;
+  --op:#316381;
+  --eq:#b74532;
+  --paper:#fff3d8;
+  --total:#9d3528;
+  --shape:3px;
+  --face:Georgia;
+  --mark:"波";
+  --art:url(kanagawa.svg);
+  --wordmark:500 18px Georgia;--tracking:4px;--weight:500;
+}

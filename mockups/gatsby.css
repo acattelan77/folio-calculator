@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#102927;
+  --title:#f3d18a;
+  --screen:#0b201f;
+  --readout:#ffe3aa;
+  --bed:#987b45;
+  --ink:#162820;
+  --key:#f5e5bb;
+  --fn:#cdb178;
+  --op:#153c35;
+  --eq:#752c34;
+  --paper:#fff2ce;
+  --total:#742c34;
+  --shape:0;
+  --face:Georgia;
+  --mark:"◆";
+  --art:url(gatsby.svg);
+  --depth:none;--gap:1px;--pad:2px;--corners:0;--wordmark:400 18px Georgia;--tracking:5px;
+}

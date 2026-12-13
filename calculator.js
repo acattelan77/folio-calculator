@@ -17,6 +17,7 @@ function draw(refresh=false) {
   output.parentElement.classList.toggle("long-result",output.textContent.length>7)
   output.style.fontSize = Math.min(32, 365/output.textContent.length)+'px'
   $('#formula').textContent = op ? format(left)+' '+op : formula
+  output.parentElement.classList.toggle('wide-formula', document.getElementById('formula').textContent.length > 18)
   $('#formula').style.fontSize = Math.min(11, 330/$('#formula').textContent.length)+'px'
   $('#copy').disabled = entry==='Error'
   clearButton.disabled = !history.length

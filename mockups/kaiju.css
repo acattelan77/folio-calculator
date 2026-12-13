@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#333a2f;
+  --title:#bfff49;
+  --screen:#141e21;
+  --readout:#d4ff72;
+  --bed:#111915;
+  --ink:#17241e;
+  --key:#d5e6bf;
+  --fn:#92ae90;
+  --op:#46664d;
+  --eq:#bdff33;
+  --paper:#f5ffe5;
+  --total:#33551b;
+  --shape:2px 8px;
+  --face:monospace;
+  --mark:"▲";
+  --art:url(kaiju.svg);
+  --eqink:#101913;--wordmark:1000 20px system-ui;--tracking:3px;
+}

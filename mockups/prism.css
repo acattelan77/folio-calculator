@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#151517;
+  --title:#ffffff;
+  --screen:#09090c;
+  --readout:#ffffff;
+  --bed:#080808;
+  --ink:#141416;
+  --key:#f6f5f2;
+  --fn:#cccbd2;
+  --op:#35353b;
+  --eq:#ff5865;
+  --paper:#ffffff;
+  --total:#8d1838;
+  --shape:0;
+  --face:Arial;
+  --mark:"△";
+  --art:url(prism.svg);
+  --wordmark:300 17px Arial;--tracking:5px;--gap:3px;--pad:3px;--depth:none;--eqink:#190308;--weight:400;
+}

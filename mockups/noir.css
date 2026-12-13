@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#232326;
+  --title:#f9efdb;
+  --screen:#111115;
+  --readout:#f9efdb;
+  --bed:#08080b;
+  --ink:#1c1a20;
+  --key:#e5dfd4;
+  --fn:#b8b6b1;
+  --op:#444448;
+  --eq:#b02032;
+  --paper:#f4ece1;
+  --total:#901322;
+  --shape:2px;
+  --face:Georgia;
+  --mark:"♦";
+  --art:url(noir.svg);
+  --wordmark:italic bold 22px Georgia;--tracking:3px;--depth:0 3px #646160;
+}

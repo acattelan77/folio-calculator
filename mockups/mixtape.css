@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#29282c;
+  --title:#ffcd55;
+  --screen:#17161e;
+  --readout:#ffc955;
+  --bed:#111016;
+  --ink:#211e28;
+  --key:#eae0c7;
+  --fn:#aaa7a3;
+  --op:#414655;
+  --eq:#ff5537;
+  --paper:#fff7df;
+  --total:#a53321;
+  --shape:4px;
+  --face:monospace;
+  --mark:"▶";
+  --art:url(mixtape.svg);
+  --wordmark:italic 900 19px Arial;--tracking:2px;--eqink:#180f0b;
+}

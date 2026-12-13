@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#552335;
+  --title:#ffe2ab;
+  --screen:#321628;
+  --readout:#ffdca3;
+  --bed:#351529;
+  --ink:#42192b;
+  --key:#ffeada;
+  --fn:#f2b6b4;
+  --op:#984061;
+  --eq:#c68844;
+  --paper:#fff2e1;
+  --total:#873646;
+  --shape:18px 4px;
+  --face:Georgia;
+  --mark:"❀";
+  --art:url(lotus.svg);
+  --eqink:#28111b;--wordmark:italic 600 22px Georgia;--caps:none;
+}

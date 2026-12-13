@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#f4e9cf;
+  --title:#151a20;
+  --screen:#f4e9cf;
+  --readout:#17191b;
+  --bed:#181b1e;
+  --ink:#131719;
+  --key:#fffbf1;
+  --fn:#ffd031;
+  --op:#154da0;
+  --eq:#d7311c;
+  --paper:#fffbea;
+  --total:#154da0;
+  --shape:0;
+  --face:Arial;
+  --mark:"◼";
+  --art:url(bauhaus.svg);
+  --gap:3px;--pad:3px;--corners:0;--depth:none;--wordmark:1000 21px Arial;--tracking:-1px;
+}

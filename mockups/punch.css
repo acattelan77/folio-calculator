@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#ffdb31;
+  --title:#171329;
+  --screen:#ffed8b;
+  --readout:#14152b;
+  --bed:#151429;
+  --ink:#171329;
+  --key:#fffffa;
+  --fn:#68e2ff;
+  --op:#154ab0;
+  --eq:#e41c40;
+  --paper:#fff8dd;
+  --total:#a10e32;
+  --shape:4px;
+  --face:Arial;
+  --mark:"!";
+  --art:url(punch.svg);
+  --stroke:2px solid #171329;--wordmark:italic 1000 22px Arial;--gap:4px;--depth:1px 2px #151429;background-image:radial-gradient(#ee9028 1px,transparent 1px);background-size:5px 5px;
+}

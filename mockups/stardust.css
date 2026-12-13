@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#152451;
+  --title:#ffea98;
+  --screen:#0c1a42;
+  --readout:#ffe8a2;
+  --bed:#091638;
+  --ink:#122448;
+  --key:#ffe9a6;
+  --fn:#9ac9eb;
+  --op:#3454a0;
+  --eq:#f7ac37;
+  --paper:#fff4cf;
+  --total:#283d87;
+  --shape:50%;
+  --face:Georgia;
+  --mark:"✷";
+  --art:url(stardust.svg);
+  --eqink:#192451;--wordmark:italic bold 21px Georgia;--caps:none;
+}

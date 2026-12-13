@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#ce7148;
+  --title:#31182a;
+  --screen:#50203b;
+  --readout:#ffd399;
+  --bed:#452033;
+  --ink:#401d2c;
+  --key:#ffe3b0;
+  --fn:#f4ab65;
+  --op:#833233;
+  --eq:#2d2034;
+  --paper:#ffeacb;
+  --total:#943421;
+  --shape:24px 24px 4px 4px;
+  --face:Georgia;
+  --mark:"◐";
+  --art:url(dune.svg);
+  --wordmark:400 18px Georgia;--tracking:6px;--weight:400;
+}

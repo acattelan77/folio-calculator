@@ -1,4 +1,4 @@
-const themes=['Ivory','Midnight','Lagoon','Cherry','Grid','Club','Material','Arcade','Orchid','Terminal','Saffron','Foundry','Orbit','Paradise','Mochi']
+const themes=['Ivory','Midnight','Lagoon','Cherry','Grid','Club','Material','Arcade','Orchid','Terminal','Saffron','Foundry','Orbit','Paradise','Mochi','Bauhaus','Kanagawa','Stardust','Punch','Disco','Mixtape','Gatsby','Noir','Lotus','Rally','Kaiju','Dune','Honey','Prism','Paper']
 const picker=document.querySelector('select')
 const preview=location.protocol==='file:' && new URLSearchParams(location.search).get('preview')
 const themeStore=globalThis.chrome?.storage?.local

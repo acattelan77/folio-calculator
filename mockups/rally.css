@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#e73828;
+  --title:#ffffff;
+  --screen:#191b20;
+  --readout:#fbfaf0;
+  --bed:#11151b;
+  --ink:#12151a;
+  --key:#f5f3e8;
+  --fn:#fdc832;
+  --op:#343941;
+  --eq:#e63720;
+  --paper:#fff6ea;
+  --total:#b12819;
+  --shape:3px;
+  --face:Arial;
+  --mark:"⚑";
+  --art:url(rally.svg);
+  --wordmark:italic 1000 22px Arial;--tracking:-1px;--weight:800;
+}

@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#e7dec9;
+  --title:#213961;
+  --screen:#fdf7df;
+  --readout:#284470;
+  --bed:#335182;
+  --ink:#243858;
+  --key:#fff8de;
+  --fn:#f6da94;
+  --op:#245a88;
+  --eq:#bc3838;
+  --paper:#fffbe5;
+  --total:#9c2823;
+  --shape:10% 18% 12% 20%;
+  --face:Georgia;
+  --mark:"✎";
+  --art:url(paper.svg);
+  --wordmark:italic 600 21px Georgia;--caps:none;--gap:4px;--stroke:1px solid #243858;--depth:1px 2px #1c3455;--bed:transparent;--weight:400;background-image:repeating-linear-gradient(transparent 0 17px,#627ca533 17px 18px);
+}

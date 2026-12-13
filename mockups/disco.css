@@ -1,0 +1,20 @@
+@import "studio.css";
+body{
+  --case:#331639;
+  --title:#ffdceb;
+  --screen:#210b31;
+  --readout:#fbf1ff;
+  --bed:#160727;
+  --ink:#341138;
+  --key:#f7cef9;
+  --fn:#c8bcff;
+  --op:#9a319b;
+  --eq:#ffca53;
+  --paper:#fff1fa;
+  --total:#9a2177;
+  --shape:20px;
+  --face:system-ui;
+  --mark:"✦";
+  --art:url(disco.svg);
+  --eqink:#341138;--wordmark:italic 900 21px system-ui;background:linear-gradient(130deg,#a34197,#432164 55%,#8c326b);
+}
