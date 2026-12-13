@@ -1,0 +1,14 @@
+body{background:#faf9f6;box-shadow:none;color:#183cd4}
+strong{font:900 19px Arial;letter-spacing:-1px;text-transform:uppercase}
+i{background:currentColor;box-shadow:none;transform:none;width:14px;height:14px;margin:0 5px 0 0;border-radius:50%}
+header span{color:inherit}
+article{border:none;border-top:2px solid;border-radius:0;background:none;color:inherit;text-shadow:none;box-shadow:none;padding-right:2px}
+output{font:600 32px/34px Arial;letter-spacing:-1.6px}
+main{border-radius:0;background:currentColor;box-shadow:none;gap:1px;padding:1px;height:198px}
+main button:nth-child(n){height:auto;box-shadow:none;border-radius:0;color:inherit;background:#faf9f6}
+main button:nth-child(-n+3){background:#e2e8ff}
+main button:nth-child(4n),main button[value="+"]{color:white;background:#183cd4}
+main button[value="="]{background:#dcfc50}
+section{border-radius:0;border-color:currentColor;filter:none}
+#paper{margin-inline:0;background-color:#edf0ff;mask:none}
+#paper button{font-family:monospace}

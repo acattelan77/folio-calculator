@@ -1,0 +1,13 @@
+body{background:repeating-linear-gradient(90deg,#ffffff04 0 1px,transparent 1px 3px),linear-gradient(115deg,#235448,#0d2923);color:#f3d9a1;box-shadow:inset 0 0 0 3px #14392e,inset 0 0 0 4px #be9b61}
+strong{font:normal 18px Georgia;letter-spacing:3px;text-transform:uppercase}
+i{transform:rotate(45deg);width:9px;height:9px;background:currentColor;box-shadow:none;margin:0 10px 0 5px}
+header span{color:inherit}
+article{border:2px solid #bc995d;background:linear-gradient(155deg,#1d2d26,#091a14);color:#ffe8b6;box-shadow:inset 0 3px 6px #0009;border-radius:5px}
+output{font:normal 32px/34px Georgia}
+main{background:none;box-shadow:none;padding-inline:0;gap:8px 12px}
+main button:nth-child(n){border-radius:50%;background:radial-gradient(ellipse,#f4e3bf 40%,#d1bb90 88%);color:#172e28;border:2px solid #a68a56;box-shadow:0 0 0 1px #f4dead,inset 0 0 0 1px #fff7,0 4px 3px #0009;font:bold 17px Georgia}
+main button:nth-child(4n),main button[value="+"],main button:nth-child(-n+3){background:#122c25;color:#fae3b5}
+main button[value="0"]{border-radius:18px}
+main button[value="="]{background:linear-gradient(130deg,#ffebac,#ba8940)}
+section{border-color:#091d17;color:#382d1a}
+#paper{background-color:#fff1d2}

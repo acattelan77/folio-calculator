@@ -1,0 +1,14 @@
+body{background:linear-gradient(125deg,#b6e0e5,#72b6c4);color:#113d55;box-shadow:inset 0 2px 4px #fff9}
+strong{font:italic bold 21px Georgia}
+i{display:none}
+header span{color:#23516a}
+section{border-color:#17435d}
+#paper{background-color:#fffdf1}
+article{background:linear-gradient(165deg,#245677,#10334d);color:#fffde8;border:1px solid #163b50;border-radius:4px;box-shadow:inset 0 3px 6px #082a42,0 1px #fff9}
+output{font-family:Georgia}
+main{background:#448699;gap:4px;padding:4px}
+main button:nth-child(n){height:35px;border-radius:4px;background:linear-gradient(#fffef8,#efeede);box-shadow:inset 0 1px white,inset 0 -2px #0002,0 1px 2px #1238;font-weight:600}
+main button:nth-child(-n+3){background:#c9e6e9}
+main button:nth-child(4n),main button[value="+"]{background:#195175;box-shadow:inset 0 1px #fff4,inset 0 -2px #0003}
+main button[value="="]{background:#ffbf3b;color:#502d09}
+main{padding-bottom:3px}

@@ -1,0 +1,5 @@
+body{--case:#ffbf26;--ink:#231d18;--screen:#ffda73;--key:#fff4d8;--fn:#ff9054;--op:#ffda73;--eq:#231d18;--radius:6px;--radius-paper:2px}
+header strong{font:900 20px Arial;letter-spacing:-1px;text-transform:uppercase}
+body[data-theme] main button,body[data-theme] article,body[data-theme] #paper{border:2px solid;box-shadow:2px 2px #231d18;font-weight:700}
+body[data-theme] main button[value="="]{border-color:#231d18}
+body[data-theme] output{font-weight:800}

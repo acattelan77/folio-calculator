@@ -1,0 +1,9 @@
+@import "play.css";
+body{
+ --shell:linear-gradient(135deg,#203f69,#101932);--well:#070e29;--night:#090f2a;--scene:url(orbit.svg);
+ --logo:#e1ffff;--shade:#237aaa;--glow:#9affec;--digit:#adceef;--ink:#091c40;
+ --fn:#aa95fe;--op:#4df6d8;--eq:#ff9164;--shape:4px 11px;--sheet:#e5f4ff;--accent:#294a9e;
+ --badge:polygon(50% 0,62% 36%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 36%);
+ --jump:rotate(135deg) scale(1.6)
+}
+header strong{font:900 18px system-ui;letter-spacing:3px}

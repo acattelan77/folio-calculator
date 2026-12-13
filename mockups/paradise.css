@@ -1,0 +1,8 @@
+@import "play.css";
+body{
+ --shell:linear-gradient(145deg,#009797,#007478 60%,#064e60);--well:#07364c;--night:#082943;--scene:url(paradise.svg);
+ --logo:#ffefb5;--shade:#ed6553;--glow:#fff3af;--digit:#fff3c9;--ink:#10344b;
+ --fn:#ff998b;--op:#7df6cb;--eq:#ffce41;--shape:9px;--sheet:#fffbe8;--accent:#a53532;
+ --badge:circle(48%);--jump:translateY(-5px) scale(1.25)
+}
+header strong{font:bold italic 22px Georgia;text-transform:none}

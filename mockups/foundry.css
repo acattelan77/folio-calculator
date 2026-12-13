@@ -1,0 +1,31 @@
+/* UX Foundry semantic palette */
+body[data-theme=foundry]{
+  --accent:#0055b8;
+  --accent-bg:#edf4fd;
+  --accent-hover:#dfecfc;
+  --neutral:#2e2e2e;
+  --muted:#6f6f6f;
+  --line:#dedede;
+  --surface:#f7f7f7;
+  --type:"ARS Maquette Pro",system-ui,sans-serif;
+  background:white;color:var(--neutral);font-family:var(--type);
+}
+header strong{font:650 17px var(--type);letter-spacing:-.5px}
+header i{background:var(--accent);box-shadow:6px 0 #2985ec,12px 0 #94c5fe}
+article{background:var(--surface);border:1px solid var(--line);padding:5px 10px;color:inherit;text-shadow:none;box-shadow:inset 0 1px 3px #0000000a;font-family:var(--type)}
+#formula,#copy{color:var(--muted);opacity:1}
+output{font:550 32px/34px var(--type);font-variant-numeric:tabular-nums}
+main{background:none;box-shadow:none;padding:0;gap:6px}
+main button:nth-child(n){height:35px;border-radius:10px;border:1px solid var(--line);background:white;color:var(--neutral);font:500 16px/20px var(--type);box-shadow:0 1px 2px #00000012}
+main button:nth-child(-n+3){background:var(--surface);font-size:14px}
+main button:nth-child(4n),main button[value="+"]{background:var(--accent-bg);border-color:#cae0fd;color:var(--accent);font-size:20px}
+main button[value="="]{background:var(--neutral);border-color:transparent;color:white;font-size:20px}
+main button:nth-child(n):hover{background:var(--accent-hover);color:var(--accent);filter:none}
+main button:is(:active,.pressed){transform:translateY(1px);box-shadow:none}
+section{border:none;filter:none;padding-top:2px}
+#paper{margin:0;border:1px solid var(--line);border-radius:10px;background:white;mask:none;color:var(--muted);font:12px/20px var(--type);font-variant-numeric:tabular-nums}
+#paper b{font-weight:600;color:var(--neutral)}
+#paper button+button{border-top:1px solid #eee}
+#paper button:hover{background:var(--accent-bg)}
+#paper button:first-child b{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent)}

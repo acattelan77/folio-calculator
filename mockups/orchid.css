@@ -1,0 +1,4 @@
+body{--case:radial-gradient(circle at 90% 25%,#ffd1eb,transparent 58%),linear-gradient(145deg,#eee4ff,#b9a2ff 60%,#ffdde9);--ink:#462058;--screen:#ffffff70;--key:#ffffff99;--fn:#f6cbf9;--op:#ae84e7;--eq:#652da6;--radius:12px}
+header strong{font:italic bold 21px Georgia}
+body[data-theme] main button,body article{box-shadow:inset 0 1px 1px #fff,0 2px 6px #69399822}
+body[data-theme] main button{font-weight:600}

@@ -1,0 +1,6 @@
+body{--case:#101811;--ink:#b6ff78;--screen:repeating-linear-gradient(#182b19 0 2px,#152617 2px 4px);--key:#203424;--fn:#344a2a;--op:#395335;--eq:#b6ff78;--contrast:#102411;--radius:2px;--radius-paper:0}
+header strong{font:bold 16px monospace;text-transform:uppercase;letter-spacing:2px}
+header strong:before{content:'>_ ';white-space:pre}
+body[data-theme] main button,body[data-theme] output{font-family:monospace}
+body article{border-radius:0}
+body[data-theme] output{text-shadow:0 0 9px #98ff5288}

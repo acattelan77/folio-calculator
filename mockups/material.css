@@ -1,0 +1,4 @@
+body{--case:#f8fafd;--ink:#1f2938;--screen:#e9eef6;--key:#edf2fa;--fn:#c4eed0;--op:#d3e3fd;--eq:#0b57d0;--radius:24px;--radius-paper:16px}
+body article{border-radius:20px}
+header strong{font:500 18px system-ui;color:#185abc}
+body main button:hover{filter:brightness(.95)}
