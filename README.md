@@ -69,3 +69,9 @@ See [contribution rules](AGENTS.md), [design](docs/DESIGN.md),
 ## License
 
 [MIT](LICENSE)
+
+## Packaging
+
+Run `npm run package` to build a reproducible ZIP and SHA-256 file in
+`artifacts/`. Run `npm run test:package` in a POSIX shell to exercise its
+extracted contents. See [release procedures](docs/OPERATIONS.md).

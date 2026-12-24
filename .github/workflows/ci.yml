@@ -34,8 +34,9 @@ jobs:
           package-manager-cache: false
       - run: npm install --global npm@11.19.1 --ignore-scripts && npm ci --ignore-scripts
       - run: npx --no-install playwright install --with-deps chromium --no-shell
-      - run: npm run build
+      - run: npm run package
       - run: npm run test:e2e
+      - run: npm run test:package
       - run: npm run test:visual
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: failure()
