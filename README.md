@@ -2,16 +2,18 @@
 
 A pocket calculator for Chrome with a scrolling paper tape and 30 themes. Each result goes to the top of the tape. Click an earlier calculation to reuse its result.
 
-![Orbit, Paradise and Mochi themes](mockups/play.png)
+![Orbit, Paradise and Mochi themes](docs/gallery/play.png)
 
 ## Install
 
 1. Download the Folio ZIP from the [latest release](https://github.com/acattelan77/folio-calculator/releases/latest) and extract it, or clone this repository.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the folder containing `manifest.json`.
+3. Choose **Load unpacked** and select the extracted folder containing `manifest.json`. In a source checkout, select `extension/`.
 4. Pin Folio from the Extensions menu.
 
-No build step or dependencies are required. In a source checkout, open [mockups/index.html](mockups/index.html) locally to try every theme with sample calculations.
+To upgrade, replace the contents of your existing unpacked installation folder with the extracted runtime files and choose **Reload**. Keep the same path to retain the extension identity. If you loaded the repository root before the layout change, use a separate checkout for development and keep the original loading path for the unpacked files. Never overwrite a working Git checkout with a ZIP.
+
+No build step or dependencies are required to use Folio. In a source checkout, open [docs/gallery/index.html](docs/gallery/index.html) locally to try every theme with sample calculations.
 
 ## Use
 
@@ -30,21 +32,21 @@ Open the palette to browse all 30 previews. Choose a tile to apply that theme wi
 
 By default, Folio picks a different random theme each time you open the popup. Click the padlock to keep the current theme across sessions. Choosing another tile while locked makes it the new favorite. Unlock to resume shuffling on the next open.
 
-![Visual theme picker with Arcade locked](mockups/picker.png)
+![Visual theme picker with Arcade locked](docs/gallery/picker.png)
 
-![Bauhaus, Kanagawa and Stardust](mockups/museum.png)
-![Punch, Disco and Mixtape](mockups/pop.png)
-![Gatsby, Noir and Lotus](mockups/salon.png)
-![Rally, Kaiju and Dune](mockups/action.png)
-![Honey, Prism and Paper](mockups/curios.png)
+![Bauhaus, Kanagawa and Stardust](docs/gallery/museum.png)
+![Punch, Disco and Mixtape](docs/gallery/pop.png)
+![Gatsby, Noir and Lotus](docs/gallery/salon.png)
+![Rally, Kaiju and Dune](docs/gallery/action.png)
+![Honey, Prism and Paper](docs/gallery/curios.png)
 
 <details>
 <summary>Explore the original themes</summary>
 
-![Ivory, Midnight and Lagoon](mockups/finishes.png)
-![Cherry, Grid and Club](mockups/more.png)
-![Material, Arcade and Orchid](mockups/platforms.png)
-![Terminal, Saffron and Foundry](mockups/colors.png)
+![Ivory, Midnight and Lagoon](docs/gallery/finishes.png)
+![Cherry, Grid and Club](docs/gallery/more.png)
+![Material, Arcade and Orchid](docs/gallery/platforms.png)
+![Terminal, Saffron and Foundry](docs/gallery/colors.png)
 
 </details>
 

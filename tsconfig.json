@@ -4,5 +4,5 @@
     "target": "ES2023", "module": "ESNext",
     "types": ["chrome"], "skipLibCheck": true
   },
-  "include": ["*.js", "mockups/gallery.js"]
+  "include": ["extension/js/*.js", "docs/gallery/gallery.js"]
 }
