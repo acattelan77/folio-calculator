@@ -1,0 +1,17 @@
+# Review policy and the controls that enforce it
+/AGENTS.md @acattelan77
+/CLAUDE.md @acattelan77
+/REVIEW.md @acattelan77
+/.claude/ @acattelan77
+/.github/ @acattelan77
+/scripts/ @acattelan77
+/tests/guards/ @acattelan77
+/package*.json @acattelan77
+/.npmrc @acattelan77
+/.node-version @acattelan77
+/eslint.config.mjs @acattelan77
+/tsconfig.json @acattelan77
+/manifest.json @acattelan77
+/calculator.js @acattelan77
+/window.js @acattelan77
+/themes.js @acattelan77

@@ -1,6 +1,6 @@
 const detachedURL = new URL('index.html?detached', location.href).href
 const detached = location.href === detachedURL
-const detachButton = document.querySelector('#detach')
+const detachButton = /** @type {HTMLButtonElement} */ (document.getElementById('detach'))
 
 // Find only Folio's own views. No permission to read other tabs is needed.
 async function focusDetached() {

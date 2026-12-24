@@ -1,0 +1,24 @@
+{
+  "name": "folio-calculator",
+  "version": "1.9.0",
+  "private": true,
+  "packageManager": "npm@11.19.1",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/unit/*.test.mjs tests/guards/*.test.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "build": "node scripts/build.mjs",
+    "test:e2e": "node --test tests/e2e/*.test.mjs",
+    "test:visual": "node --test tests/visual/*.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/chrome": "0.3.10",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3"
+  }
+}

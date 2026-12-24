@@ -1,3 +1,4 @@
+/* exported initializeAppearance */
 const themes=['Ivory','Midnight','Lagoon','Cherry','Grid','Club','Material','Arcade','Orchid','Terminal','Saffron','Foundry','Orbit','Paradise','Mochi','Bauhaus','Kanagawa','Stardust','Punch','Disco','Mixtape','Gatsby','Noir','Lotus','Rally','Kaiju','Dune','Honey','Prism','Paper']
 const preview=location.protocol==='file:' && new URLSearchParams(location.search).get('preview')
 const themeStore=globalThis.chrome?.storage?.local
@@ -5,10 +6,10 @@ const stylesheet=document.createElement('link')
 stylesheet.rel='stylesheet'
 document.head.append(stylesheet)
 
-const dialog=document.querySelector('#chooser')
-const lockButton=document.querySelector('#lock')
-const modeButton=document.querySelector('#mode')
-const tiles=document.querySelector('#tiles')
+const dialog=document.querySelector('dialog')
+const lockButton=document.getElementById('lock')
+const modeButton=document.getElementById('mode')
+const tiles=document.getElementById('tiles')
 const ids=themes.map(name=>name.toLowerCase())
 let locked=false
 
@@ -20,7 +21,7 @@ function updateControls(){
   lockButton.setAttribute('aria-label',action)
   lockButton.setAttribute('aria-pressed',String(locked))
   modeButton.textContent=locked?'Locked to '+name+' · Unlock':'Shuffle on open · Lock '+name
-  for(const tile of tiles.children) tile.setAttribute('aria-pressed',String(tile.value===id))
+  for(const tile of tiles.querySelectorAll('button')) tile.setAttribute('aria-pressed',String(tile.value===id))
   if(!preview) themeStore?.set({appearance:id,themeLocked:locked})
 }
 
@@ -36,8 +37,8 @@ function toggleLock(){
   updateControls()
 }
 lockButton.onclick=modeButton.onclick=toggleLock
-document.querySelector('#close').onclick=()=>dialog.close()
-document.querySelector('#palette').onclick=()=>{
+document.getElementById('close').onclick=()=>dialog.close()
+document.getElementById('palette').onclick=()=>{
   if(!tiles.childElementCount){
     themes.forEach((name,index)=>{
       const tile=document.createElement('button')
@@ -55,14 +56,16 @@ document.querySelector('#palette').onclick=()=>{
     updateControls()
   }
   dialog.showModal()
-  const active=tiles.querySelector('[aria-pressed=true]')
+  const active=/** @type {HTMLButtonElement} */ (tiles.querySelector('[aria-pressed=true]'))
   active.focus({preventScroll:true})
   active.scrollIntoView({block:'center'})
 }
 
 async function initializeAppearance(detached){
   if(preview && ids.includes(preview)) return applyTheme(preview)
-  const {appearance,themeLocked}=await themeStore?.get(['appearance','themeLocked']) ?? {}
+  const settings=await themeStore?.get(['appearance','themeLocked'])
+  const appearance=typeof settings?.appearance==='string' ? settings.appearance : ''
+  const themeLocked=settings?.themeLocked
   locked=themeLocked===true && ids.includes(appearance)
   const choices=ids.filter(id=>id!==appearance)
   applyTheme((locked || detached && ids.includes(appearance))?appearance:choices[Math.floor(Math.random()*choices.length)])
