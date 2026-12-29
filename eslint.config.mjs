@@ -16,6 +16,11 @@ export default [
     }
   },
   {
+    files: ['extension/js/*.js'],
+    ignores: ['extension/js/messages.js'],
+    languageOptions: {globals: {uiText:'readonly'}}
+  },
+  {
     files: ['**/calculator.js'],
     languageOptions: {globals: {fresh:'readonly', format:'readonly', applyKey:'readonly'}}
   },
@@ -23,7 +28,7 @@ export default [
     files: ['**/window.js'],
     languageOptions: {
       globals: { paper: 'readonly',
-        preview: 'readonly', initializeAppearance: 'readonly', start: 'readonly', press: 'readonly' }
+        preview: 'readonly', initializeAppearance: 'readonly', start: 'readonly', press: 'readonly', saveSession: 'readonly' }
     }
   }
 ]

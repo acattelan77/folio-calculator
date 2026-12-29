@@ -1,14 +1,22 @@
-body{background:#faf9f6;box-shadow:none;color:#183cd4}
-strong{font:900 19px Arial;letter-spacing:-1px;text-transform:uppercase}
-i{background:currentColor;box-shadow:none;transform:none;width:14px;height:14px;margin:0 5px 0 0;border-radius:50%}
+:root {
+  --grid-yellow-pale: #faf9f6;
+  --grid-blue-muted: #183cd4;
+  --grid-blue-pale: #e2e8ff;
+  --grid-yellow-mid: #dcfc50;
+  --grid-blue-pale-2: #edf0ff;
+}
+
+body{background:var(--grid-yellow-pale);box-shadow:none;color:var(--grid-blue-muted)}
+strong{font:900 var(--size-19) var(--font-arial);letter-spacing:calc(-1 * var(--size-1));text-transform:uppercase}
+i{background:currentColor;box-shadow:none;transform:none;width:var(--size-14);height:var(--size-14);margin:0 var(--size-5) 0 0;border-radius:50%}
 header span{color:inherit}
-article{border:none;border-top:2px solid;border-radius:0;background:none;color:inherit;text-shadow:none;box-shadow:none;padding-right:2px}
-output{font:600 32px/34px Arial;letter-spacing:-1.6px}
-main{border-radius:0;background:currentColor;box-shadow:none;gap:1px;padding:1px;height:198px}
-main button:nth-child(n){height:auto;box-shadow:none;border-radius:0;color:inherit;background:#faf9f6}
-main button:nth-child(-n+3){background:#e2e8ff}
-main button:nth-child(4n),main button[value="+"]{color:white;background:#183cd4}
-main button[value="="]{background:#dcfc50}
+article{border:none;border-top:var(--size-2) solid;border-radius:0;background:none;color:inherit;text-shadow:none;box-shadow:none;padding-right:var(--size-2)}
+output{font:600 var(--size-32)/var(--size-34) var(--font-arial);letter-spacing:calc(-1 * var(--size-1p6))}
+main{border-radius:0;background:currentColor;box-shadow:none;gap:var(--size-1);padding:var(--size-1);height:var(--size-198)}
+main button:nth-child(n){height:auto;box-shadow:none;border-radius:0;color:inherit;background:var(--grid-yellow-pale)}
+main button:nth-child(-n+3){background:var(--grid-blue-pale)}
+main button:nth-child(4n),main button[value="+"]{color:var(--color-white);background:var(--grid-blue-muted)}
+main button[value="="]{background:var(--grid-yellow-mid)}
 section{border-radius:0;border-color:currentColor;filter:none}
-#paper{margin-inline:0;background-color:#edf0ff;mask:none}
-#paper button{font-family:monospace}
+#paper{margin-inline:0;background-color:var(--grid-blue-pale-2);mask:none}
+#paper button{font-family:var(--font-mono)}

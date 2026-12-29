@@ -1,10 +1,27 @@
 @import "play.css";
+:root {
+  --mochi-pink-pale: #ffadc7;
+  --mochi-pink-light: #f386b2;
+  --mochi-pink-muted: #733861;
+  --mochi-purple-dark: #42254a;
+  --mochi-orange-pale: #fff4ea;
+  --mochi-pink-muted-2: #a33660;
+  --mochi-orange-pale-2: #ffe3d9;
+  --mochi-orange-pale-3: #fff4e8;
+  --mochi-pink-dark: #532344;
+  --mochi-pink-pale-2: #ffc2da;
+  --mochi-blue-pale: #cdbfff;
+  --mochi-mint-light: #85f3cb;
+  --mochi-pink-pale-3: #fff2f7;
+  --mochi-pink-muted-3: #922355;
+}
+
 body{
- --shell:linear-gradient(140deg,#ffadc7,#f386b2);--well:#733861;--night:#42254a;--scene:url(mochi.svg);
- --logo:#fff4ea;--shade:#a33660;--glow:#ffe3d9;--digit:#fff4e8;--ink:#532344;
- --fn:#ffc2da;--op:#cdbfff;--eq:#85f3cb;--shape:20px;--sheet:#fff2f7;--accent:#922355;
+ --shell:linear-gradient(140deg,var(--mochi-pink-pale),var(--mochi-pink-light));--well:var(--mochi-pink-muted);--night:var(--mochi-purple-dark);--scene:url(mochi.svg);
+ --logo:var(--mochi-orange-pale);--shade:var(--mochi-pink-muted-2);--glow:var(--mochi-orange-pale-2);--digit:var(--mochi-orange-pale-3);--ink:var(--mochi-pink-dark);
+ --fn:var(--mochi-pink-pale-2);--op:var(--mochi-blue-pale);--eq:var(--mochi-mint-light);--shape:var(--size-20);--sheet:var(--mochi-pink-pale-3);--accent:var(--mochi-pink-muted-3);
  --badge:polygon(50% 0,65% 30%,100% 38%,74% 63%,81% 100%,50% 82%,19% 100%,26% 63%,0 38%,35% 30%);
  --jump:rotate(72deg) scale(1.4)
 }
-header strong{font:900 21px system-ui;text-transform:lowercase;letter-spacing:1px}
+header strong{font:900 var(--size-21) var(--font-system);text-transform:lowercase;letter-spacing:var(--size-1)}
 #detach,#palette,#lock,#clear{color:var(--ink)}

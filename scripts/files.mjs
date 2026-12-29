@@ -7,7 +7,7 @@ export const text = path => readFileSync(join(root, path), 'utf8')
 export const manifest = JSON.parse(text('manifest.json'))
 export const files = [
   'LICENSE', 'manifest.json', 'index.html', 'js/engine.js', 'js/calculator.js', 'js/window.js',
-  'js/themes.js', 'css/style.css', 'icon.png',
+  'js/themes.js', 'js/messages.js', 'css/style.css', 'css/tokens.css', 'icon.png',
   ...assets('themes', /^[a-z]+\.(css|svg)$/),
   ...assets('previews', /^[a-z]+\.png$/)
 ].sort()

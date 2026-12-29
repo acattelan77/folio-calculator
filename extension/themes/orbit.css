@@ -1,9 +1,26 @@
 @import "play.css";
+:root {
+  --orbit-sky-dark: #203f69;
+  --orbit-sky-deep: #101932;
+  --orbit-blue-deep: #070e29;
+  --orbit-blue-deep-2: #090f2a;
+  --orbit-cyan-pale: #e1ffff;
+  --orbit-sky-muted: #237aaa;
+  --orbit-cyan-light: #9affec;
+  --orbit-sky-light: #adceef;
+  --orbit-sky-deep-2: #091c40;
+  --orbit-blue-light: #aa95fe;
+  --orbit-cyan-mid: #4df6d8;
+  --orbit-orange-light: #ff9164;
+  --orbit-sky-pale: #e5f4ff;
+  --orbit-sky-muted-2: #294a9e;
+}
+
 body{
- --shell:linear-gradient(135deg,#203f69,#101932);--well:#070e29;--night:#090f2a;--scene:url(orbit.svg);
- --logo:#e1ffff;--shade:#237aaa;--glow:#9affec;--digit:#adceef;--ink:#091c40;
- --fn:#aa95fe;--op:#4df6d8;--eq:#ff9164;--shape:4px 11px;--sheet:#e5f4ff;--accent:#294a9e;
+ --shell:linear-gradient(135deg,var(--orbit-sky-dark),var(--orbit-sky-deep));--well:var(--orbit-blue-deep);--night:var(--orbit-blue-deep-2);--scene:url(orbit.svg);
+ --logo:var(--orbit-cyan-pale);--shade:var(--orbit-sky-muted);--glow:var(--orbit-cyan-light);--digit:var(--orbit-sky-light);--ink:var(--orbit-sky-deep-2);
+ --fn:var(--orbit-blue-light);--op:var(--orbit-cyan-mid);--eq:var(--orbit-orange-light);--shape:var(--size-4) var(--size-11);--sheet:var(--orbit-sky-pale);--accent:var(--orbit-sky-muted-2);
  --badge:polygon(50% 0,62% 36%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 36%);
  --jump:rotate(135deg) scale(1.6)
 }
-header strong{font:900 18px system-ui;letter-spacing:3px}
+header strong{font:900 var(--size-18) var(--font-system);letter-spacing:var(--size-3)}

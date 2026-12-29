@@ -1,28 +1,37 @@
 /* exported initializeAppearance */
-const themes=['Ivory','Midnight','Lagoon','Cherry','Grid','Club','Material','Arcade','Orchid','Terminal','Saffron','Foundry','Orbit','Paradise','Mochi','Bauhaus','Kanagawa','Stardust','Punch','Disco','Mixtape','Gatsby','Noir','Lotus','Rally','Kaiju','Dune','Honey','Prism','Paper']
+const themes=uiText.themeNames
 const preview=location.protocol==='file:' && new URLSearchParams(location.search).get('preview')
 const themeStore=globalThis.chrome?.storage?.local
 const stylesheet=document.createElement('link')
 stylesheet.rel='stylesheet'
 document.head.append(stylesheet)
 
-const dialog=document.querySelector('dialog')
+const dialog=/** @type {HTMLDialogElement} */ (document.querySelector('#chooser'))
 const lockButton=document.getElementById('lock')
 const modeButton=document.getElementById('mode')
 const tiles=document.getElementById('tiles')
 const ids=themes.map(name=>name.toLowerCase())
 let locked=false
+let themeLoaded=true
+let lastThemeSave
+const themeStatus=document.getElementById('theme-status')
 
 function updateControls(){
   const id=document.body.dataset.theme
   const name=themes[ids.indexOf(id)]
-  const action=locked?'Unlock '+name+' for random themes':'Lock '+name+' for future opens'
+  const action=uiText.themeAction(name,locked)
   lockButton.title=action
   lockButton.setAttribute('aria-label',action)
   lockButton.setAttribute('aria-pressed',String(locked))
-  modeButton.textContent=locked?'Locked to '+name+' · Unlock':'Shuffle on open · Lock '+name
+  modeButton.textContent=uiText.themeMode(name,locked)
   for(const tile of tiles.querySelectorAll('button')) tile.setAttribute('aria-pressed',String(tile.value===id))
-  if(!preview) themeStore?.set({appearance:id,themeLocked:locked})
+  if(!preview && themeStore && themeLoaded) {
+    const save=themeStore.set({appearance:id,themeLocked:locked}).then(() => true, () => false)
+    lastThemeSave=save
+    void save.then(saved => {
+      if(lastThemeSave===save) themeStatus.textContent=saved ? '' : uiText.themeFailed
+    })
+  }
 }
 
 function applyTheme(id){
@@ -63,7 +72,11 @@ document.getElementById('palette').onclick=()=>{
 
 async function initializeAppearance(detached){
   if(preview && ids.includes(preview)) return applyTheme(preview)
-  const settings=await themeStore?.get(['appearance','themeLocked'])
+  const settings=await themeStore?.get(['appearance','themeLocked']).catch(() => {
+    themeLoaded=false
+    themeStatus.textContent=uiText.themeReadFailed
+    return undefined
+  })
   const appearance=typeof settings?.appearance==='string' ? settings.appearance : ''
   const themeLocked=settings?.themeLocked
   locked=themeLocked===true && ids.includes(appearance)

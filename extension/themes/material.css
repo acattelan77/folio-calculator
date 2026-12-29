@@ -1,4 +1,15 @@
-body{--case:#f8fafd;--ink:#1f2938;--screen:#e9eef6;--key:#edf2fa;--fn:#c4eed0;--op:#d3e3fd;--eq:#0b57d0;--radius:24px;--radius-paper:16px}
-body article{border-radius:20px}
-header strong{font:500 18px system-ui;color:#185abc}
+:root {
+  --material-sky-pale: #f8fafd;
+  --material-sky-dark: #1f2938;
+  --material-sky-pale-2: #e9eef6;
+  --material-sky-pale-3: #edf2fa;
+  --material-mint-pale: #c4eed0;
+  --material-sky-pale-4: #d3e3fd;
+  --material-sky-muted: #0b57d0;
+  --material-sky-muted-2: #185abc;
+}
+
+body{--case:var(--material-sky-pale);--ink:var(--material-sky-dark);--screen:var(--material-sky-pale-2);--key:var(--material-sky-pale-3);--fn:var(--material-mint-pale);--op:var(--material-sky-pale-4);--eq:var(--material-sky-muted);--radius:var(--size-24);--radius-paper:var(--size-16)}
+body article{border-radius:var(--size-20)}
+header strong{font:500 var(--size-18) var(--font-system);color:var(--material-sky-muted-2)}
 body main button:hover{filter:brightness(.95)}

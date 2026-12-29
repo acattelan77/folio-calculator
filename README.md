@@ -22,7 +22,7 @@ Press **Command + Shift + Y** on macOS or **Ctrl + Shift + Y** on Windows and Li
 - Click the diagonal arrow to detach Folio into a movable Chrome window. The toolbar button and shortcut bring it back into focus. Close that window to return to popup mode on the next open.
 - Type numbers and operators or use the keypad. Both comma and period work as decimal input.
 - Press **Enter** to calculate, **Backspace** to delete a digit, or **Esc** to reset the current calculation.
-- Use the palette icon to change themes, the copy icon to copy a result, and the trash icon to clear the tape.
+- Use the palette icon to change themes, the copy icon to copy a result, and the trash icon to confirm clearing the tape.
 
 Folio evaluates operations as you enter them. For example, entering `2 + 3 × 4 =` gives 20. Results use JavaScript numbers rounded to 14 significant digits.
 
