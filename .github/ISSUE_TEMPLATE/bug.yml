@@ -29,3 +29,17 @@ body:
       label: Out of scope
     validations:
       required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: Failure behaviour
+      description: Explain what should happen for invalid input, partial failure, or missing access where applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: Risk and owner decisions
+      description: Identify approval, rollout or recovery decisions and what could be affected.
+    validations:
+      required: true
