@@ -79,7 +79,7 @@ async function monitor() {
     protectedCount++
     const comments = api(repo + '/issues/' + pr.number + '/comments?per_page=100', true)
     const mergedHead = git('rev-parse', sha + '^2')
-    if (!recordsApproval(comments, recorder, mergedHead, pr.merged_at)) {
+    if (pr.user.login === recorder || !recordsApproval(comments, recorder, mergedHead, pr.merged_at)) {
       findings.push('No verified approval receipt for high-risk PR #' + pr.number)
     }
   }

@@ -7,7 +7,8 @@ stylesheet.rel='stylesheet'
 document.head.append(stylesheet)
 
 const dialog=/** @type {HTMLDialogElement} */ (document.querySelector('#chooser'))
-const lockButton=document.getElementById('lock')
+const lockButton=/** @type {HTMLButtonElement} */ (document.getElementById('lock'))
+const pickerButton=/** @type {HTMLButtonElement} */ (document.getElementById('palette'))
 const modeButton=document.getElementById('mode')
 const tiles=document.getElementById('tiles')
 const ids=themes.map(name=>name.toLowerCase())
@@ -39,6 +40,8 @@ function applyTheme(id){
   if(id==='ivory') stylesheet.removeAttribute('href')
   else stylesheet.href='themes/'+id+'.css'
   updateControls()
+  pickerButton.disabled=false
+  lockButton.disabled=false
 }
 
 function toggleLock(){
@@ -47,7 +50,7 @@ function toggleLock(){
 }
 lockButton.onclick=modeButton.onclick=toggleLock
 document.getElementById('close').onclick=()=>dialog.close()
-document.getElementById('palette').onclick=()=>{
+pickerButton.onclick=()=>{
   if(!tiles.childElementCount){
     themes.forEach((name,index)=>{
       const tile=document.createElement('button')
