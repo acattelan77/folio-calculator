@@ -52,3 +52,4 @@ An offline Chrome calculator with a session tape. See README.md for setup.
 - Verification, releases and rollback — docs/OPERATIONS.md
 - Owner decisions — docs/decisions.md
 - Review criteria — REVIEW.md on the base branch
+- Issue tracking and maintenance — docs/CONTRIBUTING.md

@@ -1,0 +1,31 @@
+name: Suggest a feature
+description: Describe the outcome and how to measure it.
+labels: ['type:feature']
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Omit personal data, private calculations, secrets and sensitive security reports.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reference behavior or source of truth
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Measurable acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Out of scope
+    validations:
+      required: true
