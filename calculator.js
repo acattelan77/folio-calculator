@@ -1,3 +1,4 @@
+/* exported start */
 const $ = selector => document.querySelector(selector)
 const paper = $('#paper'), output = $('output'), clearButton = $('#clear')
 const storage = globalThis.chrome?.storage?.session
@@ -94,7 +95,7 @@ function press(key) {
   draw(refresh)
 }
 async function start(){
-  state=(await storage?.get('state'))?.state ?? fresh()
+  state=/** @type {ReturnType<typeof fresh>} */ ((await storage?.get('state'))?.state) ?? fresh()
   const keys=new Map()
   for(const key of 'AC ± % ÷ 7 8 9 × 4 5 6 − 1 2 3 + 0 . ='.split(' ')){
     const button=document.createElement('button')
@@ -105,8 +106,8 @@ async function start(){
   }
   const aliases={'/':'÷','*':'×','-':'−',Enter:'=',Escape:'AC',Backspace:'⌫',Delete:'AC',',':'.'}
   document.addEventListener('keydown',event=>{
-    if(document.querySelector('#chooser').open||event.ctrlKey||event.metaKey||event.altKey) return
-    if(event.key==='Enter' && event.target.matches('button:focus-visible')) return
+    if(document.querySelector('dialog').open||event.ctrlKey||event.metaKey||event.altKey) return
+    if(event.key==='Enter' && event.target instanceof Element && event.target.matches('button:focus-visible')) return
     const key=aliases[event.key]??event.key
     if(!keys.has(key)&&key!=='⌫') return
     event.preventDefault()

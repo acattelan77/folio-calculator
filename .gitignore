@@ -1,3 +1,11 @@
 .DS_Store
 *.zip
 .env*
+!.env.example
+node_modules/
+artifacts/
+output/
+secrets/
+.claude/*
+!.claude/settings.json
+!.claude/skills/

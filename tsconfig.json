@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "strict": false, "allowJs": true, "checkJs": true, "noEmit": true,
+    "target": "ES2023", "module": "ESNext",
+    "types": ["chrome"], "skipLibCheck": true
+  },
+  "include": ["*.js", "mockups/gallery.js"]
+}

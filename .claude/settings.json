@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env*)",
+      "Read(./secrets/**)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push*--no-verify*)",
+      "Bash(git commit*--no-verify*)",
+      "Bash(git commit*--amend*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Bash(gh release create*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm run typecheck 1>&2 || exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}
