@@ -54,7 +54,15 @@ The only extension permission is `storage`. Chrome keeps the tape and unfinished
 
 ## Contributing
 
-Load the checkout as an unpacked extension. After editing, reload Folio in `chrome://extensions`. Check keyboard and mouse input, switching themes mid-calculation, and recalling results from a long tape.
+Development uses Node 26.10.0 and npm 11.19.1. Install with `npm ci`.
+Run `npm run check` for lint, type checking, tests and a staged build.
+Install Chromium once with `npx --no-install playwright install chromium --no-shell`.
+After building, run `npm run test:e2e` and `npm run test:visual`.
+Use `npm run verify` for an interactive temporary profile.
+
+Start with an [Issue](https://github.com/acattelan77/folio-calculator/issues).
+See [contribution rules](AGENTS.md), [design](docs/DESIGN.md),
+[operations and recovery](docs/OPERATIONS.md) and [release history](CHANGELOG.md).
 
 ## License
 
