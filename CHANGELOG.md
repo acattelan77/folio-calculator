@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.9.1
 
 - Tape entries have larger recall targets, and clearing the tape asks for confirmation.
 - Keyboard focus is easier to see, and Ivory and Cherry have higher keypad contrast.
