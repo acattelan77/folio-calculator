@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { launch } from '../../scripts/browser.mjs'
+import { captureDisplay, compareDisplay } from './display.mjs'
 
 const widths = [1280, 390]
 const highlighted = ['ivory', 'midnight']
@@ -35,6 +36,7 @@ test('all 30 themes retain their palette and layout at both required widths', as
   t.after(() => context.close())
   mkdirSync(screenshots, {recursive:true})
   const baseline = JSON.parse(readFileSync('tests/visual/themes.json', 'utf8'))
+  const displayDifferences = []
   await page.keyboard.type('1250+375=')
   await page.locator('#palette').click()
   const ids = await page.locator('#tiles button').evaluateAll(nodes => nodes.map(n => n.value))
@@ -50,6 +52,10 @@ test('all 30 themes retain their palette and layout at both required widths', as
       if (width === 390 || highlighted.includes(id)) {
         await page.locator('body').screenshot({path:screenshots + '/' + width + '-' + id + '.png', animations:'disabled'})
       }
+      const capturePath = screenshots + '/' + width + '-' + id
+      const display = await captureDisplay(page, capturePath + '-display.png')
+      const diff = compareDisplay(display, 'tests/visual/displays/' + id + '.png', capturePath + '-diff.png')
+      if (diff) displayDifferences.push(id + ' at ' + width + ' · ' + diff)
       const expected = [...baseline[id]]
       if (process.platform === 'linux' && ['disco', 'honey'].includes(id)) expected[17] = 32
       // Tape height grows with link targets and the number of calculations. Test it directly.
@@ -87,6 +93,7 @@ test('all 30 themes retain their palette and layout at both required widths', as
       assert.deepEqual(lowContrast, [], id + ' keypad label contrast')
     }
   }
+  assert.deepEqual(displayDifferences, [], 'Rendered display changes. See artifacts/screenshots for actual images and diffs.')
   assert.deepEqual(errors, [])
 })
 
