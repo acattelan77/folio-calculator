@@ -5,6 +5,7 @@
 - Tape entries have larger recall targets, and clearing the tape asks for confirmation.
 - Keyboard focus is easier to see, and Ivory and Cherry have higher keypad contrast.
 - Folio keeps the keypad usable when it cannot read the saved tape and reports when a calculation cannot be saved.
+- The theme picker stays available for this window if a saved theme cannot be loaded.
 
 ## [1.9.0](https://github.com/acattelan77/folio-calculator/releases/tag/v1.9.0)
 

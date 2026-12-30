@@ -136,3 +136,25 @@ test('browser restart clears the tape and preserves the locked theme', async t =
   assert.equal(await active.page.locator('#lock').getAttribute('aria-pressed'), 'true')
   assert.deepEqual(active.errors, [])
 })
+
+test('themes can still be selected for the window after a saved theme read fails', async t => {
+  const {context, page, errors} = await launch({directory: process.env.FOLIO_UNPACKED})
+  t.after(() => context.close())
+  await page.evaluate(() => chrome.storage.local.set({appearance:'midnight', themeLocked:true}))
+  await page.addInitScript(() => {
+    window.__readTestTheme = chrome.storage.local.get.bind(chrome.storage.local)
+    chrome.storage.local.get = () => Promise.reject(new Error('Synthetic theme read failure'))
+  })
+  await page.reload()
+  await page.locator('#palette:enabled').waitFor()
+  assert.match(await page.locator('#theme-status').innerText(), /choose a theme for this window/)
+  assert(await page.locator('#lock').isDisabled())
+  await page.locator('#palette').click()
+  assert(await page.locator('#mode').isDisabled())
+  await page.locator('#tiles button[value="ivory"]').click()
+  assert.equal(await page.locator('body').getAttribute('data-theme'), 'ivory')
+  assert.equal(await page.locator('#lock').getAttribute('aria-pressed'), 'false')
+  assert.deepEqual(await page.evaluate(() => window.__readTestTheme(['appearance', 'themeLocked'])),
+    {appearance:'midnight', themeLocked:true})
+  assert.deepEqual(errors, [])
+})

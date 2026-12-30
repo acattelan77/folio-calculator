@@ -21,7 +21,8 @@ const uiText = {
   readFailed: 'Could not load the tape. New calculations will stay in this window only.',
   writeFailed: 'Could not save your calculation. Keep this window open and try another calculation.',
   themeFailed: 'Could not save the selected theme.',
-  themeReadFailed: 'Could not load the saved theme.',
+  themeReadFailed: 'Could not load the saved theme. You can choose a theme for this window.',
+  themeLockUnavailable: 'Theme locking is unavailable',
   mathError: 'Error',
   // Keep the shipped names and picker order aligned with their asset IDs.
   themeNames: ['Ivory','Midnight','Lagoon','Cherry','Grid','Club','Material','Arcade','Orchid','Terminal','Saffron','Foundry','Orbit','Paradise','Mochi','Bauhaus','Kanagawa','Stardust','Punch','Disco','Mixtape','Gatsby','Noir','Lotus','Rally','Kaiju','Dune','Honey','Prism','Paper'],

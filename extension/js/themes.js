@@ -9,7 +9,7 @@ document.head.append(stylesheet)
 const dialog=/** @type {HTMLDialogElement} */ (document.querySelector('#chooser'))
 const lockButton=/** @type {HTMLButtonElement} */ (document.getElementById('lock'))
 const pickerButton=/** @type {HTMLButtonElement} */ (document.getElementById('palette'))
-const modeButton=document.getElementById('mode')
+const modeButton=/** @type {HTMLButtonElement} */ (document.getElementById('mode'))
 const tiles=document.getElementById('tiles')
 const ids=themes.map(name=>name.toLowerCase())
 let locked=false
@@ -20,11 +20,11 @@ const themeStatus=document.getElementById('theme-status')
 function updateControls(){
   const id=document.body.dataset.theme
   const name=themes[ids.indexOf(id)]
-  const action=uiText.themeAction(name,locked)
+  const action=themeLoaded ? uiText.themeAction(name,locked) : uiText.themeLockUnavailable
   lockButton.title=action
   lockButton.setAttribute('aria-label',action)
   lockButton.setAttribute('aria-pressed',String(locked))
-  modeButton.textContent=uiText.themeMode(name,locked)
+  modeButton.textContent=themeLoaded ? uiText.themeMode(name,locked) : uiText.themeLockUnavailable
   for(const tile of tiles.querySelectorAll('button')) tile.setAttribute('aria-pressed',String(tile.value===id))
   if(!preview && themeStore && themeLoaded) {
     const save=themeStore.set({appearance:id,themeLocked:locked}).then(() => true, () => false)
@@ -41,7 +41,7 @@ function applyTheme(id){
   else stylesheet.href='themes/'+id+'.css'
   updateControls()
   pickerButton.disabled=false
-  lockButton.disabled=false
+  lockButton.disabled=modeButton.disabled=!themeLoaded
 }
 
 function toggleLock(){
