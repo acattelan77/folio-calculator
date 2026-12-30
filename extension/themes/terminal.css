@@ -1,6 +1,18 @@
-body{--case:#101811;--ink:#b6ff78;--screen:repeating-linear-gradient(#182b19 0 2px,#152617 2px 4px);--key:#203424;--fn:#344a2a;--op:#395335;--eq:#b6ff78;--contrast:#102411;--radius:2px;--radius-paper:0}
-header strong{font:bold 16px monospace;text-transform:uppercase;letter-spacing:2px}
+:root {
+  --terminal-green-deep: #101811;
+  --terminal-lime-light: #b6ff78;
+  --terminal-green-deep-2: #182b19;
+  --terminal-green-deep-3: #152617;
+  --terminal-green-deep-4: #203424;
+  --terminal-lime-dark: #344a2a;
+  --terminal-green-dark: #395335;
+  --terminal-green-deep-5: #102411;
+  --terminal-lime-mid-overlay: #98ff5288;
+}
+
+body{--case:var(--terminal-green-deep);--ink:var(--terminal-lime-light);--screen:repeating-linear-gradient(var(--terminal-green-deep-2) 0 var(--size-2),var(--terminal-green-deep-3) var(--size-2) var(--size-4));--key:var(--terminal-green-deep-4);--fn:var(--terminal-lime-dark);--op:var(--terminal-green-dark);--eq:var(--terminal-lime-light);--contrast:var(--terminal-green-deep-5);--radius:var(--size-2);--radius-paper:0}
+header strong{font:bold var(--size-16) var(--font-mono);text-transform:uppercase;letter-spacing:var(--size-2)}
 header strong:before{content:'>_ ';white-space:pre}
-body[data-theme] main button,body[data-theme] output{font-family:monospace}
+body[data-theme] main button,body[data-theme] output{font-family:var(--font-mono)}
 body article{border-radius:0}
-body[data-theme] output{text-shadow:0 0 9px #98ff5288}
+body[data-theme] output{text-shadow:0 0 var(--size-9) var(--terminal-lime-mid-overlay)}

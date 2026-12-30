@@ -1,20 +1,35 @@
 @import "studio.css";
+:root {
+  --dune-orange-mid: #ce7148;
+  --dune-pink-deep: #31182a;
+  --dune-pink-dark: #50203b;
+  --dune-orange-light: #ffd399;
+  --dune-pink-dark-2: #452033;
+  --dune-pink-dark-3: #401d2c;
+  --dune-orange-pale: #ffe3b0;
+  --dune-orange-light-2: #f4ab65;
+  --dune-red-muted: #833233;
+  --dune-violet-deep: #2d2034;
+  --dune-orange-pale-2: #ffeacb;
+  --dune-red-muted-2: #943421;
+}
+
 body{
-  --case:#ce7148;
-  --title:#31182a;
-  --screen:#50203b;
-  --readout:#ffd399;
-  --bed:#452033;
-  --ink:#401d2c;
-  --key:#ffe3b0;
-  --fn:#f4ab65;
-  --op:#833233;
-  --eq:#2d2034;
-  --paper:#ffeacb;
-  --total:#943421;
-  --shape:24px 24px 4px 4px;
-  --face:Georgia;
+  --case:var(--dune-orange-mid);
+  --title:var(--dune-pink-deep);
+  --screen:var(--dune-pink-dark);
+  --readout:var(--dune-orange-light);
+  --bed:var(--dune-pink-dark-2);
+  --ink:var(--dune-pink-dark-3);
+  --key:var(--dune-orange-pale);
+  --fn:var(--dune-orange-light-2);
+  --op:var(--dune-red-muted);
+  --eq:var(--dune-violet-deep);
+  --paper:var(--dune-orange-pale-2);
+  --total:var(--dune-red-muted-2);
+  --shape:var(--size-24) var(--size-24) var(--size-4) var(--size-4);
+  --face:var(--font-georgia);
   --mark:"◐";
   --art:url(dune.svg);
-  --wordmark:400 18px Georgia;--tracking:6px;--weight:400;
+  --wordmark:400 var(--size-18) var(--font-georgia);--tracking:var(--size-6);--weight:400;
 }

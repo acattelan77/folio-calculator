@@ -1,20 +1,35 @@
 @import "studio.css";
+:root {
+  --punch-yellow-mid: #ffdb31;
+  --punch-blue-deep: #171329;
+  --punch-yellow-light: #ffed8b;
+  --punch-blue-deep-2: #14152b;
+  --punch-blue-deep-3: #151429;
+  --punch-yellow-pale: #fffffa;
+  --punch-cyan-light: #68e2ff;
+  --punch-sky-muted: #154ab0;
+  --punch-red-mid: #e41c40;
+  --punch-yellow-pale-2: #fff8dd;
+  --punch-red-muted: #a10e32;
+  --punch-orange-mid: #ee9028;
+}
+
 body{
-  --case:#ffdb31;
-  --title:#171329;
-  --screen:#ffed8b;
-  --readout:#14152b;
-  --bed:#151429;
-  --ink:#171329;
-  --key:#fffffa;
-  --fn:#68e2ff;
-  --op:#154ab0;
-  --eq:#e41c40;
-  --paper:#fff8dd;
-  --total:#a10e32;
-  --shape:4px;
-  --face:Arial;
+  --case:var(--punch-yellow-mid);
+  --title:var(--punch-blue-deep);
+  --screen:var(--punch-yellow-light);
+  --readout:var(--punch-blue-deep-2);
+  --bed:var(--punch-blue-deep-3);
+  --ink:var(--punch-blue-deep);
+  --key:var(--punch-yellow-pale);
+  --fn:var(--punch-cyan-light);
+  --op:var(--punch-sky-muted);
+  --eq:var(--punch-red-mid);
+  --paper:var(--punch-yellow-pale-2);
+  --total:var(--punch-red-muted);
+  --shape:var(--size-4);
+  --face:var(--font-arial);
   --mark:"!";
   --art:url(punch.svg);
-  --stroke:2px solid #171329;--wordmark:italic 1000 22px Arial;--gap:4px;--depth:1px 2px #151429;background-image:radial-gradient(#ee9028 1px,transparent 1px);background-size:5px 5px;
+  --stroke:var(--size-2) solid var(--punch-blue-deep);--wordmark:italic 1000 var(--size-22) var(--font-arial);--gap:var(--size-4);--depth:var(--size-1) var(--size-2) var(--punch-blue-deep-3);background-image:radial-gradient(var(--punch-orange-mid) var(--size-1),transparent var(--size-1));background-size:var(--size-5) var(--size-5);
 }

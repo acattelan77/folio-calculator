@@ -1,20 +1,34 @@
 @import "studio.css";
+:root {
+  --prism-neutral-deep: #151517;
+  --prism-neutral-pale: #ffffff;
+  --prism-blue-deep: #09090c;
+  --prism-neutral-deep-2: #080808;
+  --prism-neutral-deep-3: #141416;
+  --prism-yellow-pale: #f6f5f2;
+  --prism-neutral-light: #cccbd2;
+  --prism-neutral-dark: #35353b;
+  --prism-red-light: #ff5865;
+  --prism-pink-dark: #8d1838;
+  --prism-red-deep: #190308;
+}
+
 body{
-  --case:#151517;
-  --title:#ffffff;
-  --screen:#09090c;
-  --readout:#ffffff;
-  --bed:#080808;
-  --ink:#141416;
-  --key:#f6f5f2;
-  --fn:#cccbd2;
-  --op:#35353b;
-  --eq:#ff5865;
-  --paper:#ffffff;
-  --total:#8d1838;
+  --case:var(--prism-neutral-deep);
+  --title:var(--prism-neutral-pale);
+  --screen:var(--prism-blue-deep);
+  --readout:var(--prism-neutral-pale);
+  --bed:var(--prism-neutral-deep-2);
+  --ink:var(--prism-neutral-deep-3);
+  --key:var(--prism-yellow-pale);
+  --fn:var(--prism-neutral-light);
+  --op:var(--prism-neutral-dark);
+  --eq:var(--prism-red-light);
+  --paper:var(--prism-neutral-pale);
+  --total:var(--prism-pink-dark);
   --shape:0;
-  --face:Arial;
+  --face:var(--font-arial);
   --mark:"△";
   --art:url(prism.svg);
-  --wordmark:300 17px Arial;--tracking:5px;--gap:3px;--pad:3px;--depth:none;--eqink:#190308;--weight:400;
+  --wordmark:300 var(--size-17) var(--font-arial);--tracking:var(--size-5);--gap:var(--size-3);--pad:var(--size-3);--depth:none;--eqink:var(--prism-red-deep);--weight:400;
 }

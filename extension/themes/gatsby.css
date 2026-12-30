@@ -1,20 +1,35 @@
 @import "studio.css";
+:root {
+  --gatsby-cyan-deep: #102927;
+  --gatsby-orange-light: #f3d18a;
+  --gatsby-cyan-deep-2: #0b201f;
+  --gatsby-orange-pale: #ffe3aa;
+  --gatsby-orange-muted: #987b45;
+  --gatsby-mint-deep: #162820;
+  --gatsby-orange-pale-2: #f5e5bb;
+  --gatsby-orange-mid: #cdb178;
+  --gatsby-cyan-deep-3: #153c35;
+  --gatsby-red-dark: #752c34;
+  --gatsby-orange-pale-3: #fff2ce;
+  --gatsby-red-dark-2: #742c34;
+}
+
 body{
-  --case:#102927;
-  --title:#f3d18a;
-  --screen:#0b201f;
-  --readout:#ffe3aa;
-  --bed:#987b45;
-  --ink:#162820;
-  --key:#f5e5bb;
-  --fn:#cdb178;
-  --op:#153c35;
-  --eq:#752c34;
-  --paper:#fff2ce;
-  --total:#742c34;
+  --case:var(--gatsby-cyan-deep);
+  --title:var(--gatsby-orange-light);
+  --screen:var(--gatsby-cyan-deep-2);
+  --readout:var(--gatsby-orange-pale);
+  --bed:var(--gatsby-orange-muted);
+  --ink:var(--gatsby-mint-deep);
+  --key:var(--gatsby-orange-pale-2);
+  --fn:var(--gatsby-orange-mid);
+  --op:var(--gatsby-cyan-deep-3);
+  --eq:var(--gatsby-red-dark);
+  --paper:var(--gatsby-orange-pale-3);
+  --total:var(--gatsby-red-dark-2);
   --shape:0;
-  --face:Georgia;
+  --face:var(--font-georgia);
   --mark:"◆";
   --art:url(gatsby.svg);
-  --depth:none;--gap:1px;--pad:2px;--corners:0;--wordmark:400 18px Georgia;--tracking:5px;
+  --depth:none;--gap:var(--size-1);--pad:var(--size-2);--corners:0;--wordmark:400 var(--size-18) var(--font-georgia);--tracking:var(--size-5);
 }

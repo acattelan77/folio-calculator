@@ -1,20 +1,35 @@
 @import "studio.css";
+:root {
+  --noir-neutral-deep: #232326;
+  --noir-orange-pale: #f9efdb;
+  --noir-neutral-deep-2: #111115;
+  --noir-blue-deep: #08080b;
+  --noir-neutral-deep-3: #1c1a20;
+  --noir-orange-pale-2: #e5dfd4;
+  --noir-neutral-light: #b8b6b1;
+  --noir-neutral-dark: #444448;
+  --noir-red-muted: #b02032;
+  --noir-orange-pale-3: #f4ece1;
+  --noir-red-dark: #901322;
+  --noir-neutral-muted: #646160;
+}
+
 body{
-  --case:#232326;
-  --title:#f9efdb;
-  --screen:#111115;
-  --readout:#f9efdb;
-  --bed:#08080b;
-  --ink:#1c1a20;
-  --key:#e5dfd4;
-  --fn:#b8b6b1;
-  --op:#444448;
-  --eq:#b02032;
-  --paper:#f4ece1;
-  --total:#901322;
-  --shape:2px;
-  --face:Georgia;
+  --case:var(--noir-neutral-deep);
+  --title:var(--noir-orange-pale);
+  --screen:var(--noir-neutral-deep-2);
+  --readout:var(--noir-orange-pale);
+  --bed:var(--noir-blue-deep);
+  --ink:var(--noir-neutral-deep-3);
+  --key:var(--noir-orange-pale-2);
+  --fn:var(--noir-neutral-light);
+  --op:var(--noir-neutral-dark);
+  --eq:var(--noir-red-muted);
+  --paper:var(--noir-orange-pale-3);
+  --total:var(--noir-red-dark);
+  --shape:var(--size-2);
+  --face:var(--font-georgia);
   --mark:"♦";
   --art:url(noir.svg);
-  --wordmark:italic bold 22px Georgia;--tracking:3px;--depth:0 3px #646160;
+  --wordmark:italic bold var(--size-22) var(--font-georgia);--tracking:var(--size-3);--depth:0 var(--size-3) var(--noir-neutral-muted);
 }

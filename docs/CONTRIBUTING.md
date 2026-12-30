@@ -25,3 +25,10 @@ Run weekly checks for vulnerable dependencies, inaccurate instructions and
 flaky browser tests. Use the same approval, branch and review flow for
 maintenance. Review inactive routines after a month and retire those that
 produce no useful PR. Never close a functional Issue based solely on CI.
+
+For each spec, record the affected journey, failure behaviour, ground truth,
+scope, risk level, and the decision needed from the owner. Record approval
+and acceptance separately. Use the short Issue forms to capture the spec,
+then add the owner’s exact approval and date once received. Record a
+commit-bound approval for medium and high-risk PRs. Keep any private
+context out of public comments.

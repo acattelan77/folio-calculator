@@ -1,20 +1,38 @@
 @import "studio.css";
+:root {
+  --disco-purple-deep: #331639;
+  --disco-pink-pale: #ffdceb;
+  --disco-violet-deep: #210b31;
+  --disco-violet-pale: #fbf1ff;
+  --disco-violet-deep-2: #160727;
+  --disco-purple-deep-2: #341138;
+  --disco-purple-pale: #f7cef9;
+  --disco-blue-pale: #c8bcff;
+  --disco-purple-muted: #9a319b;
+  --disco-orange-mid: #ffca53;
+  --disco-pink-pale-2: #fff1fa;
+  --disco-pink-muted: #9a2177;
+  --disco-purple-muted-2: #a34197;
+  --disco-violet-dark: #432164;
+  --disco-pink-muted-2: #8c326b;
+}
+
 body{
-  --case:#331639;
-  --title:#ffdceb;
-  --screen:#210b31;
-  --readout:#fbf1ff;
-  --bed:#160727;
-  --ink:#341138;
-  --key:#f7cef9;
-  --fn:#c8bcff;
-  --op:#9a319b;
-  --eq:#ffca53;
-  --paper:#fff1fa;
-  --total:#9a2177;
-  --shape:20px;
-  --face:system-ui;
+  --case:var(--disco-purple-deep);
+  --title:var(--disco-pink-pale);
+  --screen:var(--disco-violet-deep);
+  --readout:var(--disco-violet-pale);
+  --bed:var(--disco-violet-deep-2);
+  --ink:var(--disco-purple-deep-2);
+  --key:var(--disco-purple-pale);
+  --fn:var(--disco-blue-pale);
+  --op:var(--disco-purple-muted);
+  --eq:var(--disco-orange-mid);
+  --paper:var(--disco-pink-pale-2);
+  --total:var(--disco-pink-muted);
+  --shape:var(--size-20);
+  --face:var(--font-system);
   --mark:"✦";
   --art:url(disco.svg);
-  --eqink:#341138;--wordmark:italic 900 21px system-ui;background:linear-gradient(130deg,#a34197,#432164 55%,#8c326b);
+  --eqink:var(--disco-purple-deep-2);--wordmark:italic 900 var(--size-21) var(--font-system);background:linear-gradient(130deg,var(--disco-purple-muted-2),var(--disco-violet-dark) 55%,var(--disco-pink-muted-2));
 }

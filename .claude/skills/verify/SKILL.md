@@ -11,7 +11,8 @@ database or credentials are required.
 1. Pin Folio in this profile. Close the calculator tab after opening a blank
    tab and test the toolbar popup. Try the shortcut if available.
 2. Enter 2 + 3 × 4 =. Expect 20 above 5. Recall 5, use the keypad and keyboard,
-   copy a fictional result and check that clearing the tape keeps the entry.
+   copy a fictional result and check that cancelling clear preserves the tape.
+   Confirm clear and check that the current entry remains visible.
 3. Switch themes during a calculation, lock one, reopen and inspect the
    extension's session state and local appearance in DevTools.
 4. Detach, refocus and close the window. Reopen the popup. For UI changes

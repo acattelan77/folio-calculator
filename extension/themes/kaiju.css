@@ -1,20 +1,36 @@
 @import "studio.css";
+:root {
+  --kaiju-neutral-dark: #333a2f;
+  --kaiju-lime-mid: #bfff49;
+  --kaiju-cyan-deep: #141e21;
+  --kaiju-lime-light: #d4ff72;
+  --kaiju-mint-deep: #111915;
+  --kaiju-mint-deep-2: #17241e;
+  --kaiju-lime-light-2: #d5e6bf;
+  --kaiju-green-mid: #92ae90;
+  --kaiju-green-muted: #46664d;
+  --kaiju-lime-mid-2: #bdff33;
+  --kaiju-lime-pale: #f5ffe5;
+  --kaiju-lime-dark: #33551b;
+  --kaiju-mint-deep-3: #101913;
+}
+
 body{
-  --case:#333a2f;
-  --title:#bfff49;
-  --screen:#141e21;
-  --readout:#d4ff72;
-  --bed:#111915;
-  --ink:#17241e;
-  --key:#d5e6bf;
-  --fn:#92ae90;
-  --op:#46664d;
-  --eq:#bdff33;
-  --paper:#f5ffe5;
-  --total:#33551b;
-  --shape:2px 8px;
-  --face:monospace;
+  --case:var(--kaiju-neutral-dark);
+  --title:var(--kaiju-lime-mid);
+  --screen:var(--kaiju-cyan-deep);
+  --readout:var(--kaiju-lime-light);
+  --bed:var(--kaiju-mint-deep);
+  --ink:var(--kaiju-mint-deep-2);
+  --key:var(--kaiju-lime-light-2);
+  --fn:var(--kaiju-green-mid);
+  --op:var(--kaiju-green-muted);
+  --eq:var(--kaiju-lime-mid-2);
+  --paper:var(--kaiju-lime-pale);
+  --total:var(--kaiju-lime-dark);
+  --shape:var(--size-2) var(--size-8);
+  --face:var(--font-mono);
   --mark:"▲";
   --art:url(kaiju.svg);
-  --eqink:#101913;--wordmark:1000 20px system-ui;--tracking:3px;
+  --eqink:var(--kaiju-mint-deep-3);--wordmark:1000 var(--size-20) var(--font-system);--tracking:var(--size-3);
 }

@@ -19,7 +19,9 @@ async function focusDetached() {
 
 async function popOut() {
   detachButton.disabled = true
+  document.getElementById('window-status').textContent=''
   try {
+    if (!await saveSession()) return
     if (!await focusDetached()) {
       await chrome.windows.create({
         url:detachedURL, type:'popup', focused:true,
@@ -28,9 +30,10 @@ async function popOut() {
     }
     window.close()
   } catch (error) {
-    detachButton.disabled = false
-    detachButton.title = 'Could not open window. Click to retry.'
+    document.getElementById('window-status').textContent=uiText.detachFailed
     console.error(error)
+  } finally {
+    detachButton.disabled = false
   }
 }
 
@@ -56,11 +59,11 @@ async function openCalculator() {
     if (detached) document.documentElement.classList.add('detached')
     else {
       if (await focusDetached()) return window.close()
-      detachButton.hidden = false
       detachButton.onclick = popOut
     }
   }
   await Promise.all([initializeAppearance(detached), start()])
+  if (!preview && !detached && globalThis.chrome?.windows) detachButton.hidden = false
   if (preview) for (const key of '1250+375=÷5=×3=−125=') press(key)
   if (detached && globalThis.chrome?.windows) fitTape()
 }

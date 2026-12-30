@@ -1,5 +1,13 @@
-body{--case:#ffbf26;--ink:#231d18;--screen:#ffda73;--key:#fff4d8;--fn:#ff9054;--op:#ffda73;--eq:#231d18;--radius:6px;--radius-paper:2px}
-header strong{font:900 20px Arial;letter-spacing:-1px;text-transform:uppercase}
-body[data-theme] main button,body[data-theme] article,body[data-theme] #paper{border:2px solid;box-shadow:2px 2px #231d18;font-weight:700}
-body[data-theme] main button[value="="]{border-color:#231d18}
+:root {
+  --saffron-orange-mid: #ffbf26;
+  --saffron-orange-deep: #231d18;
+  --saffron-orange-light: #ffda73;
+  --saffron-orange-pale: #fff4d8;
+  --saffron-orange-mid-2: #ff9054;
+}
+
+body{--case:var(--saffron-orange-mid);--ink:var(--saffron-orange-deep);--screen:var(--saffron-orange-light);--key:var(--saffron-orange-pale);--fn:var(--saffron-orange-mid-2);--op:var(--saffron-orange-light);--eq:var(--saffron-orange-deep);--radius:var(--size-6);--radius-paper:var(--size-2)}
+header strong{font:900 var(--size-20) var(--font-arial);letter-spacing:calc(-1 * var(--size-1));text-transform:uppercase}
+body[data-theme] main button,body[data-theme] article,body[data-theme] #paper{border:var(--size-2) solid;box-shadow:var(--size-2) var(--size-2) var(--saffron-orange-deep);font-weight:700}
+body[data-theme] main button[value="="]{border-color:var(--saffron-orange-deep)}
 body[data-theme] output{font-weight:800}

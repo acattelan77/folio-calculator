@@ -1,20 +1,35 @@
 @import "studio.css";
+:root {
+  --rally-red-mid: #e73828;
+  --rally-neutral-pale: #ffffff;
+  --rally-sky-deep: #191b20;
+  --rally-yellow-pale: #fbfaf0;
+  --rally-sky-deep-2: #11151b;
+  --rally-sky-deep-3: #12151a;
+  --rally-yellow-pale-2: #f5f3e8;
+  --rally-orange-mid: #fdc832;
+  --rally-neutral-dark: #343941;
+  --rally-red-mid-2: #e63720;
+  --rally-orange-pale: #fff6ea;
+  --rally-red-muted: #b12819;
+}
+
 body{
-  --case:#e73828;
-  --title:#ffffff;
-  --screen:#191b20;
-  --readout:#fbfaf0;
-  --bed:#11151b;
-  --ink:#12151a;
-  --key:#f5f3e8;
-  --fn:#fdc832;
-  --op:#343941;
-  --eq:#e63720;
-  --paper:#fff6ea;
-  --total:#b12819;
-  --shape:3px;
-  --face:Arial;
+  --case:var(--rally-red-mid);
+  --title:var(--rally-neutral-pale);
+  --screen:var(--rally-sky-deep);
+  --readout:var(--rally-yellow-pale);
+  --bed:var(--rally-sky-deep-2);
+  --ink:var(--rally-sky-deep-3);
+  --key:var(--rally-yellow-pale-2);
+  --fn:var(--rally-orange-mid);
+  --op:var(--rally-neutral-dark);
+  --eq:var(--rally-red-mid-2);
+  --paper:var(--rally-orange-pale);
+  --total:var(--rally-red-muted);
+  --shape:var(--size-3);
+  --face:var(--font-arial);
   --mark:"⚑";
   --art:url(rally.svg);
-  --wordmark:italic 1000 22px Arial;--tracking:-1px;--weight:800;
+  --wordmark:italic 1000 var(--size-22) var(--font-arial);--tracking:calc(-1 * var(--size-1));--weight:800;
 }

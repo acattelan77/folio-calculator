@@ -1,6 +1,7 @@
 # Folio
 
 An offline Chrome calculator with a session tape. See README.md for setup.
+This repository follows the AI agent development guide v1.2.
 
 ## Commands
 - Before every push run `npm run check` (lint, JS type check, tests, build).
@@ -29,10 +30,13 @@ An offline Chrome calculator with a session tape. See README.md for setup.
   protections, required CI, green review and resolved conversations.
 - Medium covers ordinary features and fixes. The owner merges.
 - High covers arithmetic semantics, permissions, storage, external access,
-  publishing, CI, agent rules and all CODEOWNERS paths. Require owner
-  approval of the current commit plus review by a fresh independent session.
-- Request Claude review on every non-draft PR. If unavailable, record a fresh
-  Claude /code-review. Resolve findings with fixes or reasons. Reassess
+  publishing, CI, agent rules and all .github/CODEOWNERS paths. Require named
+  invariant checks and fresh independent review of the current commit. Get the
+  owner’s approval in chat after sharing a plain-language summary. Record the
+  exact approval and commit through the designated recorder after it is configured.
+- Request the configured automated reviewer on every non-draft PR. Until it
+  is verified, record a fresh independent review and leave high-risk work
+  pending. Resolve findings with fixes or reasons. Reassess
   after three rounds. An agent's approval never substitutes for the owner.
 - Medium and high PRs use “Part of #n”. Record owner acceptance before
   closing functional work. Low risk may use “Closes #n”.

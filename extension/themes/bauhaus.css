@@ -1,20 +1,33 @@
 @import "studio.css";
+:root {
+  --bauhaus-orange-pale: #f4e9cf;
+  --bauhaus-sky-deep: #151a20;
+  --bauhaus-neutral-deep: #17191b;
+  --bauhaus-neutral-deep-2: #181b1e;
+  --bauhaus-sky-deep-2: #131719;
+  --bauhaus-orange-pale-2: #fffbf1;
+  --bauhaus-yellow-mid: #ffd031;
+  --bauhaus-sky-muted: #154da0;
+  --bauhaus-red-muted: #d7311c;
+  --bauhaus-yellow-pale: #fffbea;
+}
+
 body{
-  --case:#f4e9cf;
-  --title:#151a20;
-  --screen:#f4e9cf;
-  --readout:#17191b;
-  --bed:#181b1e;
-  --ink:#131719;
-  --key:#fffbf1;
-  --fn:#ffd031;
-  --op:#154da0;
-  --eq:#d7311c;
-  --paper:#fffbea;
-  --total:#154da0;
+  --case:var(--bauhaus-orange-pale);
+  --title:var(--bauhaus-sky-deep);
+  --screen:var(--bauhaus-orange-pale);
+  --readout:var(--bauhaus-neutral-deep);
+  --bed:var(--bauhaus-neutral-deep-2);
+  --ink:var(--bauhaus-sky-deep-2);
+  --key:var(--bauhaus-orange-pale-2);
+  --fn:var(--bauhaus-yellow-mid);
+  --op:var(--bauhaus-sky-muted);
+  --eq:var(--bauhaus-red-muted);
+  --paper:var(--bauhaus-yellow-pale);
+  --total:var(--bauhaus-sky-muted);
   --shape:0;
-  --face:Arial;
+  --face:var(--font-arial);
   --mark:"◼";
   --art:url(bauhaus.svg);
-  --gap:3px;--pad:3px;--corners:0;--depth:none;--wordmark:1000 21px Arial;--tracking:-1px;
+  --gap:var(--size-3);--pad:var(--size-3);--corners:0;--depth:none;--wordmark:1000 var(--size-21) var(--font-arial);--tracking:calc(-1 * var(--size-1));
 }

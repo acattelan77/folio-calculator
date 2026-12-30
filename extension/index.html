@@ -1,22 +1,36 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><title>Folio</title>
+<html lang="en"><meta charset="utf-8"><title data-text="title"></title>
+<link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/style.css">
 <body>
-<header><strong><i></i>Folio</strong><button id="detach" title="Open in separate window" aria-label="Open in separate window" hidden><svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></button>
-<button id="palette" title="Choose theme" aria-label="Choose theme" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c4 0-2-6 4-6 8 0 6-12-4-12Z"/><circle cx="7" cy="12" r=".7"/><circle cx="10" cy="8" r=".7"/><circle cx="15" cy="8" r=".7"/></svg></button>
-<button id="lock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0M12 15v2"/></svg></button>
-<button id="clear" title="Clear tape" aria-label="Clear tape"><svg viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></header>
+<header><strong><i></i><b class="brand" data-text="title"></b></strong><button id="detach" data-label="detach" hidden><svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></button>
+<button id="palette" disabled data-label="picker" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c4 0-2-6 4-6 8 0 6-12-4-12Z"/><circle cx="7" cy="12" r=".7"/><circle cx="10" cy="8" r=".7"/><circle cx="15" cy="8" r=".7"/></svg></button>
+<button id="lock" disabled><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0M12 15v2"/></svg></button>
+<button id="clear" disabled data-label="clear"><svg viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></header>
 <article>
-<button id="copy" aria-label="Copy result" title="Copy result"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg></button>
+<button id="copy" disabled data-label="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg></button>
 <div id="formula"></div><output>0</output>
 </article>
-<main aria-label="Keypad"></main>
-<section><div id="paper" tabindex="0" aria-label="Calculation history"></div></section>
-<dialog id="chooser" aria-label="Themes">
-<div class="bar">Themes<button id="close" aria-label="Close">×</button></div>
+<p id="session-status" role="status" data-text="loading"></p>
+<p id="theme-status" role="status"></p>
+<p id="window-status" role="status"></p>
+<span id="copy-status" class="visually-hidden" role="status"></span>
+<main data-label="keypad" aria-busy="true"></main>
+<section><div id="paper" tabindex="0" data-label="tape"><p id="empty-tape" data-text="emptyTape"></p></div></section>
+<dialog id="chooser" data-label="themes">
+<div class="bar"><span data-text="themes"></span><button id="close" data-label="close">×</button></div>
 <button id="mode"></button>
 <div id="tiles"></div>
 </dialog>
+<dialog id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-description">
+<h2 id="clear-title" data-text="clearTitle"></h2>
+<p id="clear-description" data-text="clearDescription"></p>
+<form method="dialog">
+<button value="cancel" data-text="cancel" autofocus></button>
+<button value="clear" data-text="clear"></button>
+</form>
+</dialog>
+<script src="js/messages.js"></script>
 <script src="js/themes.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/calculator.js"></script>

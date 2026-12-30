@@ -1,20 +1,35 @@
 @import "studio.css";
+:root {
+  --kanagawa-sky-dark: #193f60;
+  --kanagawa-orange-pale: #ffeecb;
+  --kanagawa-orange-pale-2: #f8edcf;
+  --kanagawa-sky-dark-2: #183956;
+  --kanagawa-sky-dark-3: #112d49;
+  --kanagawa-sky-dark-4: #142e48;
+  --kanagawa-orange-pale-3: #fbf1d5;
+  --kanagawa-cyan-light: #a8d6db;
+  --kanagawa-sky-muted: #316381;
+  --kanagawa-red-muted: #b74532;
+  --kanagawa-orange-pale-4: #fff3d8;
+  --kanagawa-red-muted-2: #9d3528;
+}
+
 body{
-  --case:#193f60;
-  --title:#ffeecb;
-  --screen:#f8edcf;
-  --readout:#183956;
-  --bed:#112d49;
-  --ink:#142e48;
-  --key:#fbf1d5;
-  --fn:#a8d6db;
-  --op:#316381;
-  --eq:#b74532;
-  --paper:#fff3d8;
-  --total:#9d3528;
-  --shape:3px;
-  --face:Georgia;
+  --case:var(--kanagawa-sky-dark);
+  --title:var(--kanagawa-orange-pale);
+  --screen:var(--kanagawa-orange-pale-2);
+  --readout:var(--kanagawa-sky-dark-2);
+  --bed:var(--kanagawa-sky-dark-3);
+  --ink:var(--kanagawa-sky-dark-4);
+  --key:var(--kanagawa-orange-pale-3);
+  --fn:var(--kanagawa-cyan-light);
+  --op:var(--kanagawa-sky-muted);
+  --eq:var(--kanagawa-red-muted);
+  --paper:var(--kanagawa-orange-pale-4);
+  --total:var(--kanagawa-red-muted-2);
+  --shape:var(--size-3);
+  --face:var(--font-georgia);
   --mark:"波";
   --art:url(kanagawa.svg);
-  --wordmark:500 18px Georgia;--tracking:4px;--weight:500;
+  --wordmark:500 var(--size-18) var(--font-georgia);--tracking:var(--size-4);--weight:500;
 }

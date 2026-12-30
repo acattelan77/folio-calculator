@@ -1,20 +1,35 @@
 @import "studio.css";
+:root {
+  --honey-orange-mid: #ffca43;
+  --honey-orange-dark: #442312;
+  --honey-orange-dark-2: #4e2c17;
+  --honey-yellow-light: #ffd555;
+  --honey-orange-dark-3: #673812;
+  --honey-orange-dark-4: #462214;
+  --honey-yellow-pale: #fff3ca;
+  --honey-orange-light: #ffd874;
+  --honey-orange-dark-5: #884316;
+  --honey-red-deep: #32211c;
+  --honey-yellow-pale-2: #fff3cc;
+  --honey-orange-dark-6: #8b410d;
+}
+
 body{
-  --case:#ffca43;
-  --title:#442312;
-  --screen:#4e2c17;
-  --readout:#ffd555;
-  --bed:#673812;
-  --ink:#462214;
-  --key:#fff3ca;
-  --fn:#ffd874;
-  --op:#884316;
-  --eq:#32211c;
-  --paper:#fff3cc;
-  --total:#8b410d;
-  --shape:14px;
-  --face:system-ui;
+  --case:var(--honey-orange-mid);
+  --title:var(--honey-orange-dark);
+  --screen:var(--honey-orange-dark-2);
+  --readout:var(--honey-yellow-light);
+  --bed:var(--honey-orange-dark-3);
+  --ink:var(--honey-orange-dark-4);
+  --key:var(--honey-yellow-pale);
+  --fn:var(--honey-orange-light);
+  --op:var(--honey-orange-dark-5);
+  --eq:var(--honey-red-deep);
+  --paper:var(--honey-yellow-pale-2);
+  --total:var(--honey-orange-dark-6);
+  --shape:var(--size-14);
+  --face:var(--font-system);
   --mark:"✿";
   --art:url(honey.svg);
-  --wordmark:900 20px system-ui;--caps:none;--weight:800;
+  --wordmark:900 var(--size-20) var(--font-system);--caps:none;--weight:800;
 }
