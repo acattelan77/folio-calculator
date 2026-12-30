@@ -33,16 +33,33 @@ test('keyboard, tape, theme persistence and detached window use real extension A
   assert.equal(await rows.count(), 3)
   await page.keyboard.type('2=')
   assert.equal(await output(page), '7.5')
+
+  await page.locator('#lock').click()
+  assert.equal(await page.locator('#lock').getAttribute('aria-pressed'), 'false')
+  await page.waitForFunction(async () => {
+    const saved = await chrome.storage.local.get(['appearance', 'themeLocked'])
+    return saved.appearance === 'orbit' && saved.themeLocked === false
+  })
   const [popup] = await Promise.all([context.waitForEvent('page'), page.locator('#detach').click()])
   await popup.waitForURL(url + '?detached')
   await popup.waitForSelector('main button')
   assert.equal(await output(popup), '7.5')
   assert.equal(await popup.locator('body').getAttribute('data-theme'), 'orbit')
+  assert.equal(await popup.locator('#lock').getAttribute('aria-pressed'), 'false')
   assert.equal(await popup.evaluate(async () => (await chrome.windows.getCurrent()).type), 'popup')
-  const other = await context.newPage()
-  const closed = other.waitForEvent('close')
+
+  const [other, normalWindow] = await Promise.all([
+    context.waitForEvent('page', {timeout:8000}),
+    popup.evaluate(() => chrome.windows.create({url:'about:blank', type:'normal', focused:true}))
+  ])
+  // Keep the normal window open when the Folio tab closes so that closing
+  // the tab cannot itself return focus to the detached window.
+  await popup.evaluate(windowId => chrome.tabs.create({windowId, url:'about:blank', active:false}), normalWindow.id)
+  await popup.waitForFunction(async () => !(await chrome.windows.getCurrent()).focused)
+  const closed = other.waitForEvent('close', {timeout:8000})
   await other.goto(url, {waitUntil:'commit'})
   await closed
+  await popup.waitForFunction(async () => (await chrome.windows.getCurrent()).focused)
   assert.equal(context.pages().filter(p => p.url() === url + '?detached').length, 1)
   await popup.keyboard.type('+1='.repeat(20))
   assert.equal(await popup.locator('#paper button').count(), 24)
