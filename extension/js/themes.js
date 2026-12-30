@@ -28,7 +28,7 @@ function updateControls(){
 function applyTheme(id){
   document.body.dataset.theme=id
   if(id==='ivory') stylesheet.removeAttribute('href')
-  else stylesheet.href='mockups/'+id+'.css'
+  else stylesheet.href='themes/'+id+'.css'
   updateControls()
 }
 

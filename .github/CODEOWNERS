@@ -11,7 +11,8 @@
 /.node-version @acattelan77
 /eslint.config.mjs @acattelan77
 /tsconfig.json @acattelan77
-/manifest.json @acattelan77
-/calculator.js @acattelan77
-/window.js @acattelan77
-/themes.js @acattelan77
+/extension/manifest.json @acattelan77
+/extension/js/engine.js @acattelan77
+/extension/js/calculator.js @acattelan77
+/extension/js/window.js @acattelan77
+/extension/js/themes.js @acattelan77

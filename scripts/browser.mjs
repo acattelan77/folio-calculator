@@ -2,9 +2,9 @@ import { chromium } from 'playwright'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
-export async function launch({headless = true, directory = 'artifacts/unpacked'} = {}) {
+export async function launch({headless = true, profile = '', directory = 'artifacts/unpacked'} = {}) {
   const path = resolve(directory)
-  const context = await chromium.launchPersistentContext('', {
+  const context = await chromium.launchPersistentContext(profile, {
     channel: 'chromium', headless, viewport: null,
     args: ['--disable-extensions-except=' + path, '--load-extension=' + path]
   })

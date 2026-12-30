@@ -9,7 +9,7 @@ assert(lstatSync('artifacts').isDirectory())
 rmSync(destination, { recursive: true, force: true })
 for (const path of files) {
   const target = join(destination, path)
-  const source = join(root, path)
+  const source = path === 'LICENSE' ? path : join(root, path)
   assert(lstatSync(source).isFile(), 'Expected a regular file at ' + source)
   mkdirSync(dirname(target), { recursive: true })
   copyFileSync(source, target)

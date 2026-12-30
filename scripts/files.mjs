@@ -2,13 +2,13 @@ import { readdirSync, readFileSync, lstatSync } from 'node:fs'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 
-export const root = '.'
+export const root = 'extension'
 export const text = path => readFileSync(join(root, path), 'utf8')
 export const manifest = JSON.parse(text('manifest.json'))
 export const files = [
-  'LICENSE', 'manifest.json', 'index.html', 'calculator.js', 'window.js',
-  'themes.js', 'style.css', 'icon.png',
-  ...assets('mockups', /^[a-z]+\.(css|svg)$/),
+  'LICENSE', 'manifest.json', 'index.html', 'js/engine.js', 'js/calculator.js', 'js/window.js',
+  'js/themes.js', 'css/style.css', 'icon.png',
+  ...assets('themes', /^[a-z]+\.(css|svg)$/),
   ...assets('previews', /^[a-z]+\.png$/)
 ].sort()
 

@@ -3,14 +3,12 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import { text } from '../../scripts/files.mjs'
 
-// Characterize the original classic script before extracting the engine.
+// Classic scripts also work in the offline file gallery. No DOM or Chrome mocks.
+const {fresh, applyKey} = vm.runInNewContext(text('js/engine.js') + '\n;({fresh, applyKey})')
 function run(keys) {
-  const context = vm.createContext({document: {querySelector: () => null}, keys})
-  return vm.runInContext(text('calculator.js') + `
-    draw = () => {}
-    for (const key of keys) press(key)
-    state
-  `, context)
+  const state = fresh()
+  for (const key of keys) applyKey(state, key)
+  return state
 }
 
 for (const [keys, expected] of [

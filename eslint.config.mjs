@@ -16,6 +16,10 @@ export default [
     }
   },
   {
+    files: ['**/calculator.js'],
+    languageOptions: {globals: {fresh:'readonly', format:'readonly', applyKey:'readonly'}}
+  },
+  {
     files: ['**/window.js'],
     languageOptions: {
       globals: { paper: 'readonly',
