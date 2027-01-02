@@ -5,7 +5,7 @@ import { launch } from '../../scripts/browser.mjs'
 import { captureDisplay, compareDisplay } from './display.mjs'
 
 test('all 30 themes retain their palette, keypad and compact layout', async t => {
-  const {context, page, errors} = await launch()
+  const {context, page, errors} = await launch({directory: process.env.FOLIO_UNPACKED})
   t.after(() => context.close())
   const baseline = 'tests/visual/themes.json'
   const actual = {}
@@ -27,6 +27,7 @@ test('all 30 themes retain their palette, keypad and compact layout', async t =>
     await page.locator('#tiles button[value="' + id + '"]').click()
     await page.waitForFunction(id => id === 'ivory' || Array.from(document.styleSheets)
       .some(sheet => sheet.href?.endsWith('/' + id + '.css')), id)
+    // Capture resting appearance. Keyboard focus is checked separately in e2e.
     await page.locator('#palette').blur()
     await page.mouse.move(0, 0)
     await page.locator('main .pressed').waitFor({state:'detached'})

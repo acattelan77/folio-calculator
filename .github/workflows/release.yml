@@ -1,0 +1,78 @@
+name: Release Folio
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Manifest version without v
+        required: true
+        type: string
+      publish:
+        description: Publish a new public release after verification
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: npm install --global npm@11.19.1 --ignore-scripts && npm ci --ignore-scripts
+      - name: Confirm version and require a new tag for publication
+        env:
+          VERSION: ${{ inputs.version }}
+          PUBLISH: ${{ inputs.publish }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$VERSION" = "$(node -p "require('./extension/manifest.json').version")"
+          if [[ "$PUBLISH" == true ]]; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$VERSION" --jq 'length')" = 0
+          fi
+      - run: npm run check
+      - run: npx --no-install playwright install --with-deps chromium --no-shell
+      - run: npm run package
+      - run: npm run test:package
+      - run: npm run test:visual
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: verified-folio
+          path: artifacts/Folio-*.zip*
+          if-no-files-found: error
+  publish:
+    needs: verify
+    if: inputs.publish && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: verified-folio
+      - name: Publish only the verified commit
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          name="Folio-$VERSION.zip"
+          sha256sum --check "$name.sha256"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$VERSION" --jq 'length')" = 0
+          gh release create "v$VERSION" "$name" "$name.sha256" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Folio $VERSION" --generate-notes
+          mkdir published
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$name" --dir published
+          cmp "$name" "published/$name"
